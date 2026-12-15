@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -333,7 +333,7 @@
     <div class="dl-callout">
       <div class="dl-text">
         <b>Python starter kit</b>
-        <span>A real 900-row Sahara Mart export, a working starter script that loads and cleans it with pandas, and a README walking through exactly what to extend. Actually run it — this is code, not a reading exercise. One .zip: raw_sales.csv, clean_and_report.py, requirements.txt, README.</span>
+        <span>A real 900-row Sahara Mart export, a working starter script that loads and cleans it with pandas, and a README walking through exactly what to extend. Actually run it â€” this is code, not a reading exercise. One .zip: raw_sales.csv, clean_and_report.py, requirements.txt, README.</span>
       </div>
       <button class="dl-btn" id="dl-m7" type="button">Save starter kit (.zip)</button>
       <span class="dl-status" id="dl-m7-status"></span>
@@ -350,10 +350,10 @@
     </div>
 
     <div class="flow">
-      <p>Python is not a strictly better version of Excel — it's a different tool, right for different jobs. Reaching for it out of habit, on a task Excel handles fine, wastes time relearning syntax for no real benefit.</p>
+      <p>Python is not a strictly better version of Excel â€” it's a different tool, right for different jobs. Reaching for it out of habit, on a task Excel handles fine, wastes time relearning syntax for no real benefit.</p>
 
       <table class="kv">
-        <tr><td><b>Python wins when</b></td><td>The same cleaning steps need to run on a new file every week (module 2's Power Query problem, but for cases Power Query can't reach); the data is too large to comfortably open in Excel; the logic is genuinely complex — multi-step joins, custom rules — and needs to live somewhere reviewable and testable.</td></tr>
+        <tr><td><b>Python wins when</b></td><td>The same cleaning steps need to run on a new file every week (module 2's Power Query problem, but for cases Power Query can't reach); the data is too large to comfortably open in Excel; the logic is genuinely complex â€” multi-step joins, custom rules â€” and needs to live somewhere reviewable and testable.</td></tr>
         <tr><td><b>Excel wins when</b></td><td>Chidi or a branch manager needs to open the result themselves and poke at it; the task is a one-off; the audience for the output isn't technical.</td></tr>
       </table>
 
@@ -379,24 +379,24 @@
     </div>
 
     <div class="flow">
-      <p>A pandas DataFrame is the Python equivalent of an Excel Table from module 2 — rows and named columns, and every operation you already know from SQL and Excel has a close pandas equivalent. Open the starter kit's <span class="mono">clean_and_report.py</span> alongside this lesson.</p>
+      <p>A pandas DataFrame is the Python equivalent of an Excel Table from module 2 â€” rows and named columns, and every operation you already know from SQL and Excel has a close pandas equivalent. Open the starter kit's <span class="mono">clean_and_report.py</span> alongside this lesson.</p>
 
       <div class="ex">
         <div class="ex-h">The core four operations</div>
         <table class="kv">
-          <tr><td><b>Load</b></td><td><span class="mono">df = pd.read_csv('raw_sales.csv', parse_dates=['date'])</span> — parse_dates matters, the same way lesson 4.3's type-checking mattered in Excel.</td></tr>
-          <tr><td><b>Filter</b></td><td><span class="mono">df[df['transaction_type'] == 'SALE']</span> — the pandas equivalent of a WHERE clause.</td></tr>
-          <tr><td><b>Group</b></td><td><span class="mono">df.groupby('branch')['revenue'].sum()</span> — the pandas equivalent of SQL's GROUP BY, or Excel's pivot table.</td></tr>
-          <tr><td><b>Inspect the shape</b></td><td><span class="mono">df.shape</span>, <span class="mono">df.head()</span>, <span class="mono">df.dtypes</span> — module 4's profiling habit, in three lines.</td></tr>
+          <tr><td><b>Load</b></td><td><span class="mono">df = pd.read_csv('raw_sales.csv', parse_dates=['date'])</span> â€” parse_dates matters, the same way lesson 4.3's type-checking mattered in Excel.</td></tr>
+          <tr><td><b>Filter</b></td><td><span class="mono">df[df['transaction_type'] == 'SALE']</span> â€” the pandas equivalent of a WHERE clause.</td></tr>
+          <tr><td><b>Group</b></td><td><span class="mono">df.groupby('branch')['revenue'].sum()</span> â€” the pandas equivalent of SQL's GROUP BY, or Excel's pivot table.</td></tr>
+          <tr><td><b>Inspect the shape</b></td><td><span class="mono">df.shape</span>, <span class="mono">df.head()</span>, <span class="mono">df.dtypes</span> â€” module 4's profiling habit, in three lines.</td></tr>
         </table>
       </div>
 
-      <p>Notice how much of this module is really module 1 through 6's habits, expressed in a different syntax — know the grain, filter honestly, check types, aggregate deliberately. The tool changes far more than the thinking does.</p>
+      <p>Notice how much of this module is really module 1 through 6's habits, expressed in a different syntax â€” know the grain, filter honestly, check types, aggregate deliberately. The tool changes far more than the thinking does.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Every core pandas operation has a direct equivalent you already know from Excel or SQL — map the syntax onto concepts you already have.</li>
+          <li>Every core pandas operation has a direct equivalent you already know from Excel or SQL â€” map the syntax onto concepts you already have.</li>
           <li>Check df.dtypes after loading, the same discipline as module 4's explicit type-checking.</li>
         </ul>
       </div>
@@ -413,22 +413,22 @@
     </div>
 
     <div class="flow">
-      <p>Lesson 3.3's fan-out join trap applies exactly as much in pandas as in SQL. <span class="mono">pd.merge(sales, products, on='sku')</span> can silently multiply rows if products has duplicate SKUs — the fix is the same habit: check <span class="mono">len(sales)</span> before and after the merge.</p>
+      <p>Lesson 3.3's fan-out join trap applies exactly as much in pandas as in SQL. <span class="mono">pd.merge(sales, products, on='sku')</span> can silently multiply rows if products has duplicate SKUs â€” the fix is the same habit: check <span class="mono">len(sales)</span> before and after the merge.</p>
 
       <div class="ex">
         <div class="ex-h">A safer merge, checked</div>
         <div class="ex-b">
-          <p><span class="mono">before = len(sales)<br>merged = pd.merge(sales, products, on='sku', how='left')<br>assert len(merged) == before, "merge changed row count — check for duplicate SKUs"</span></p>
-          <p style="color:var(--muted);font-size:.9rem">The assert isn't decoration — it stops the script outright, loudly, the moment a fan-out happens, rather than letting a quietly-inflated total flow into the rest of the report.</p>
+          <p><span class="mono">before = len(sales)<br>merged = pd.merge(sales, products, on='sku', how='left')<br>assert len(merged) == before, "merge changed row count â€” check for duplicate SKUs"</span></p>
+          <p style="color:var(--muted);font-size:.9rem">The assert isn't decoration â€” it stops the script outright, loudly, the moment a fan-out happens, rather than letting a quietly-inflated total flow into the rest of the report.</p>
         </div>
       </div>
 
-      <p><span class="mono">how='left'</span> matters too: it keeps every row from sales even when a SKU has no match in products, rather than silently dropping transactions the way an inner join would — the pandas equivalent of choosing carefully between an INNER and LEFT JOIN in SQL.</p>
+      <p><span class="mono">how='left'</span> matters too: it keeps every row from sales even when a SKU has no match in products, rather than silently dropping transactions the way an inner join would â€” the pandas equivalent of choosing carefully between an INNER and LEFT JOIN in SQL.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Check row counts before and after every merge — the fan-out trap from SQL applies identically here.</li>
+          <li>Check row counts before and after every merge â€” the fan-out trap from SQL applies identically here.</li>
           <li>Choose how='left' deliberately when you need to keep every row from your main table, even ones with no match.</li>
         </ul>
       </div>
@@ -445,20 +445,20 @@
     </div>
 
     <div class="flow">
-      <p>The starter kit's <span class="mono">load_and_clean()</span> function is deliberately separated from <span class="mono">weekly_summary()</span> — this is the single habit that makes a script reusable rather than a one-off notebook of commands run in whatever order you happened to type them.</p>
+      <p>The starter kit's <span class="mono">load_and_clean()</span> function is deliberately separated from <span class="mono">weekly_summary()</span> â€” this is the single habit that makes a script reusable rather than a one-off notebook of commands run in whatever order you happened to type them.</p>
 
-      <p>A function with a clear name, a defined input, and a defined output can be rerun on next week's file by changing exactly one line — the file path — rather than re-deriving the whole sequence of steps from memory. This is Power Query's "record once, replay on refresh" idea, written as code instead of clicked as steps.</p>
+      <p>A function with a clear name, a defined input, and a defined output can be rerun on next week's file by changing exactly one line â€” the file path â€” rather than re-deriving the whole sequence of steps from memory. This is Power Query's "record once, replay on refresh" idea, written as code instead of clicked as steps.</p>
 
       <div class="aside">
         <span>The test that separates a real script from a scratch notebook</span>
-        <p>Could someone else — or you, in three months — run this on a brand-new file without reading every line first? If yes, you've built something reusable. If the answer is "they'd need to understand my whole thought process first," it's still a scratch notebook wearing a .py extension.</p>
+        <p>Could someone else â€” or you, in three months â€” run this on a brand-new file without reading every line first? If yes, you've built something reusable. If the answer is "they'd need to understand my whole thought process first," it's still a scratch notebook wearing a .py extension.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Separate cleaning logic into a named function with a clear input and output, not inline steps run top to bottom.</li>
-          <li>A reusable script survives being run by someone else, cold, on new data — that's the actual bar.</li>
+          <li>A reusable script survives being run by someone else, cold, on new data â€” that's the actual bar.</li>
         </ul>
       </div>
     </div>
@@ -474,14 +474,14 @@
     </div>
 
     <div class="flow">
-      <p>A one-line <span class="mono">df.groupby('date')['revenue'].sum().plot()</span> is for you, right now, spotting a pattern while you're still exploring — not for Chidi. Module 9's lesson on charts that argue is about deliberate, polished presentation; this is the opposite instinct, deliberately rough and fast.</p>
+      <p>A one-line <span class="mono">df.groupby('date')['revenue'].sum().plot()</span> is for you, right now, spotting a pattern while you're still exploring â€” not for Chidi. Module 9's lesson on charts that argue is about deliberate, polished presentation; this is the opposite instinct, deliberately rough and fast.</p>
 
-      <p>Don't spend ten minutes styling a chart you're going to look at once and delete. If a quick matplotlib plot reveals something worth showing Chidi, that finding gets rebuilt properly — in Power BI, or as a deliberately designed chart — using module 9's discipline, not shipped as-is from an exploratory script.</p>
+      <p>Don't spend ten minutes styling a chart you're going to look at once and delete. If a quick matplotlib plot reveals something worth showing Chidi, that finding gets rebuilt properly â€” in Power BI, or as a deliberately designed chart â€” using module 9's discipline, not shipped as-is from an exploratory script.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Exploratory charts are for speed, not polish — don't over-invest in something meant to be looked at once.</li>
+          <li>Exploratory charts are for speed, not polish â€” don't over-invest in something meant to be looked at once.</li>
           <li>A finding worth sharing gets rebuilt deliberately for its actual audience, not shipped straight from exploration.</li>
         </ul>
       </div>
@@ -498,14 +498,14 @@
     </div>
 
     <div class="flow">
-      <p>Module 2's manual Monday-morning cleanup — nine branch CSVs, cleaned by hand every week — is exactly the kind of recurring task lesson 7.4's reusable function is built for. Once <span class="mono">load_and_clean()</span> and <span class="mono">weekly_summary()</span> exist as functions, wiring them into a fully automated report is mostly plumbing: a scheduled task that runs the script and emails or saves the output, with no manual step in between.</p>
+      <p>Module 2's manual Monday-morning cleanup â€” nine branch CSVs, cleaned by hand every week â€” is exactly the kind of recurring task lesson 7.4's reusable function is built for. Once <span class="mono">load_and_clean()</span> and <span class="mono">weekly_summary()</span> exist as functions, wiring them into a fully automated report is mostly plumbing: a scheduled task that runs the script and emails or saves the output, with no manual step in between.</p>
 
       <div class="ex">
         <div class="ex-h">What "end to end" actually means here</div>
         <ol class="numlist">
           <li>The script reads directly from wherever the branch exports land, not from a file you manually download first.</li>
-          <li>It handles a missing or malformed file gracefully — logging a clear error, not crashing silently at 6am with nobody watching.</li>
-          <li>The output lands somewhere Chidi can find it without asking you — a shared folder, an email, a dashboard refresh.</li>
+          <li>It handles a missing or malformed file gracefully â€” logging a clear error, not crashing silently at 6am with nobody watching.</li>
+          <li>The output lands somewhere Chidi can find it without asking you â€” a shared folder, an email, a dashboard refresh.</li>
         </ol>
       </div>
 
@@ -529,7 +529,7 @@
     </div>
 
     <div class="flow">
-      <p>You don't need to be a software engineer to benefit from git — you need three habits, consistently, and they cover most of what actually goes wrong with analyst code in practice.</p>
+      <p>You don't need to be a software engineer to benefit from git â€” you need three habits, consistently, and they cover most of what actually goes wrong with analyst code in practice.</p>
 
       <ul class="list">
         <li><strong>Commit working states, with a real message.</strong> "Fixed branch name cleaning for Ibadan variants" tells a future reader what changed and why; "updates" tells them nothing.</li>
@@ -541,13 +541,13 @@
         <div class="k-h">Keep this</div>
         <ul>
           <li>Commit working states with messages that explain what and why, not just "updates."</li>
-          <li>Keep real data out of version control with a .gitignore — this is a habit worth building from your very first script.</li>
+          <li>Keep real data out of version control with a .gitignore â€” this is a habit worth building from your very first script.</li>
         </ul>
       </div>
 
       <div class="doit">
         <span>Before the drill</span>
-        <p>Have Python and pandas installed (<span class="mono">pip install pandas</span>) — this drill runs real code against the starter kit's CSV.</p>
+        <p>Have Python and pandas installed (<span class="mono">pip install pandas</span>) â€” this drill runs real code against the starter kit's CSV.</p>
       </div>
     </div>
   </div>
@@ -565,20 +565,20 @@
 
       <ol class="numlist">
         <li>Add a category breakdown: merge in a small products lookup you build yourself (sku, category), checked for row-count safety per lesson 7.3.</li>
-        <li>Add a week-over-week comparison, assuming a second week's file will exist next Monday — write the code so it works on any file path passed as an argument, not hard-coded.</li>
+        <li>Add a week-over-week comparison, assuming a second week's file will exist next Monday â€” write the code so it works on any file path passed as an argument, not hard-coded.</li>
         <li>Add basic error handling: what happens if the CSV is missing a column, or a branch name doesn't match any known variant?</li>
-        <li>Add one exploratory chart per lesson 7.5 — daily revenue trend — kept genuinely quick and rough.</li>
+        <li>Add one exploratory chart per lesson 7.5 â€” daily revenue trend â€” kept genuinely quick and rough.</li>
         <li>Write the three-line README you'd hand a teammate to run this cold, next Monday, without you.</li>
       </ol>
 
       <div class="aside">
         <span>What this drill is really testing</span>
-        <p>Whether you can extend real working code without breaking it — adding a join safely, handling a missing file gracefully, and leaving it in a state someone else could actually run. That is the entire point of module 7: not learning Python syntax in the abstract, but replacing a real manual process with something that runs itself.</p>
+        <p>Whether you can extend real working code without breaking it â€” adding a join safely, handling a missing file gracefully, and leaving it in a state someone else could actually run. That is the entire point of module 7: not learning Python syntax in the abstract, but replacing a real manual process with something that runs itself.</p>
       </div>
 
       <div class="doit">
         <span>Before module 8</span>
-        <p>Module 8 turns to working with AI tools directly — reviewing AI-drafted SQL and formulas, including ones an AI might suggest for a script exactly like the one you just built.</p>
+        <p>Module 8 turns to working with AI tools directly â€” reviewing AI-drafted SQL and formulas, including ones an AI might suggest for a script exactly like the one you just built.</p>
       </div>
     </div>
   </div>
@@ -587,8 +587,8 @@
 <footer>
   <div class="col">
     <div class="colophon">
-      <span>Module 07 of 10 · How to Be a Top-Notch Data Analyst</span>
-      <span>Draft · September 2026</span>
+      <span>Module 07 of 10 Â· How to Be a Top-Notch Data Analyst</span>
+      <span>Draft Â· September 2026</span>
     </div>
   </div>
 </footer>
@@ -621,7 +621,7 @@
         btn.addEventListener('click', async function () {
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Savingâ€¦';
       if (status) { status.textContent = ''; status.classList.remove('ok'); }
       try {
         const bytes = b64ToBytes(FILE.b64);
@@ -639,5 +639,6 @@
 })();
 </script>
 
+<script src="/auth.js" defer></script>
 </body>
 </html>

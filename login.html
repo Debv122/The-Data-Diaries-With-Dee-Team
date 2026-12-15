@@ -471,13 +471,22 @@ document.addEventListener('DOMContentLoaded', function () {
   $('t-in').onclick = function () { setMode('in'); };
   $('t-up').onclick = function () { setMode('up'); };
 
-  // Google Sign-In button (ready for backend OAuth wiring)
+  // Google Sign-In button (Supabase Google OAuth)
   $('g').onclick = function () {
     if (window.DD && DD.configured && DD.client && DD.config.GOOGLE_LOGIN) {
+      $('g').disabled = true;
       say('Redirecting to Google...', 'info');
-      DD.google(next);
+      DD.google(next).then(function (r) {
+        if (r && r.error) {
+          $('g').disabled = false;
+          say('Google Sign-In is not enabled in Supabase yet (' + r.error.message + '). Please use email sign-in or enable Google in Supabase Auth Providers.', 'err');
+        }
+      }).catch(function () {
+        $('g').disabled = false;
+        say('Could not connect to Google Sign-In right now. Please try email sign-in.', 'err');
+      });
     } else {
-      say('Google Sign-In is ready on the frontend — backend OAuth will be connected shortly. You can preview free modules right away.', 'info');
+      say('Google Sign-In is ready on the frontend — enable Google OAuth in Supabase to activate it. You can sign in with email or preview free modules right away.', 'info');
     }
   };
 

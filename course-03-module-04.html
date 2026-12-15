@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -317,7 +317,7 @@
       <span class="label">Module 04</span>
     </div>
     <h1>Cleaning data, and knowing when to trust it</h1>
-    <p class="standfirst">Five lessons, about 50 minutes. Sahara Mart's stock-adjustment log is genuinely messy — this module gives you the discipline to find what's wrong before it corrupts a headline number.</p>
+    <p class="standfirst">Five lessons, about 50 minutes. Sahara Mart's stock-adjustment log is genuinely messy â€” this module gives you the discipline to find what's wrong before it corrupts a headline number.</p>
 
     <nav class="toc">
       <a href="#l1"><i>4.1</i><span>Profiling a dataset in ten minutes</span><u>10 min</u></a>
@@ -331,7 +331,7 @@
     <div class="dl-callout">
       <div class="dl-text">
         <b>Module 4 practice workbook</b>
-        <span>A real branch stock-adjustment export with nine planted data-quality problems already inside it — the exact kind this module names. Find them, log each one, and calculate the corrected headline number. One .xlsx, four tabs.</span>
+        <span>A real branch stock-adjustment export with nine planted data-quality problems already inside it â€” the exact kind this module names. Find them, log each one, and calculate the corrected headline number. One .xlsx, four tabs.</span>
       </div>
       <button class="dl-btn" id="dl-m4" type="button">Save practice workbook (.xlsx)</button>
       <span class="dl-status" id="dl-m4-status"></span>
@@ -348,7 +348,7 @@
     </div>
 
     <div class="flow">
-      <p>Before cleaning anything, spend ten minutes just looking at the shape of a new dataset. This is not optional polish — it's how you find most of the nine kinds of problem this module names, before you've built a single formula on top of broken data.</p>
+      <p>Before cleaning anything, spend ten minutes just looking at the shape of a new dataset. This is not optional polish â€” it's how you find most of the nine kinds of problem this module names, before you've built a single formula on top of broken data.</p>
 
       <div class="ex">
         <div class="ex-h">A ten-minute profiling pass</div>
@@ -356,7 +356,7 @@
           <li><strong>Row count.</strong> Does it match what you'd expect given the date range and typical volume?</li>
           <li><strong>Column-by-column: nulls, ranges, distinct values.</strong> A quantity column with a maximum a hundred times the median is worth a second look before you trust it.</li>
           <li><strong>Distinct values in any "category" style column.</strong> If Branch has fourteen distinct values but Sahara Mart has nine branches, five of them are almost certainly the same branch spelled differently.</li>
-          <li><strong>Duplicate rows.</strong> Compare total row count against distinct-row count across every column — a gap means something is duplicated.</li>
+          <li><strong>Duplicate rows.</strong> Compare total row count against distinct-row count across every column â€” a gap means something is duplicated.</li>
         </ol>
       </div>
 
@@ -389,27 +389,27 @@
         <div class="split">
           <div>
             <span class="who">A real duplicate</span>
-            <p class="quote">Same branch, same SKU, same date, same quantity, same reason, same person entering it. This is one event, entered twice — almost certainly a real double-entry. Drop one.</p>
+            <p class="quote">Same branch, same SKU, same date, same quantity, same reason, same person entering it. This is one event, entered twice â€” almost certainly a real double-entry. Drop one.</p>
           </div>
           <div class="bad">
             <span class="who">Not a duplicate, despite looking like one</span>
-            <p class="quote">Same branch, SKU, date and quantity — but the reason text describes two genuinely separate incidents that happened to involve the same product on the same day. Keep both.</p>
+            <p class="quote">Same branch, SKU, date and quantity â€” but the reason text describes two genuinely separate incidents that happened to involve the same product on the same day. Keep both.</p>
           </div>
         </div>
       </div>
 
-      <p>The only reliable way to tell them apart is reading the row, not just comparing columns mechanically. A "remove duplicates" button applied blindly to every matching column will get this wrong in both directions across a large enough dataset — sometimes deleting a real second event, sometimes leaving a genuine double-entry standing because one field happened to differ by a typo.</p>
+      <p>The only reliable way to tell them apart is reading the row, not just comparing columns mechanically. A "remove duplicates" button applied blindly to every matching column will get this wrong in both directions across a large enough dataset â€” sometimes deleting a real second event, sometimes leaving a genuine double-entry standing because one field happened to differ by a typo.</p>
 
       <div class="aside">
         <span>The inverse trap: near-duplicates that ARE the same event</span>
-        <p>"Lekki" and "lekki" describing the same transaction on the same day are the same real event, recorded with inconsistent casing — this is a duplicate that superficial column-matching would miss entirely, because the text doesn't match exactly.</p>
+        <p>"Lekki" and "lekki" describing the same transaction on the same day are the same real event, recorded with inconsistent casing â€” this is a duplicate that superficial column-matching would miss entirely, because the text doesn't match exactly.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Two identical-looking rows are not automatically duplicates — read the row before deciding.</li>
-          <li>Two differently-formatted rows can still be the same real event — standardise text (branch names, casing) before deduplicating, not after.</li>
+          <li>Two identical-looking rows are not automatically duplicates â€” read the row before deciding.</li>
+          <li>Two differently-formatted rows can still be the same real event â€” standardise text (branch names, casing) before deduplicating, not after.</li>
         </ul>
       </div>
     </div>
@@ -430,7 +430,7 @@
       <div class="ex">
         <div class="ex-h">Why the type error is worse than it sounds</div>
         <div class="ex-b">
-          <p>A quantity column where one value is the text <span class="mono">"3"</span> instead of the number <span class="mono">3</span> looks completely normal displayed on screen. A SUM formula run over that column simply excludes it — no error, no warning, just a total that's quietly three units short. This is far more dangerous than a value that's obviously wrong, precisely because nothing about it looks wrong.</p>
+          <p>A quantity column where one value is the text <span class="mono">"3"</span> instead of the number <span class="mono">3</span> looks completely normal displayed on screen. A SUM formula run over that column simply excludes it â€” no error, no warning, just a total that's quietly three units short. This is far more dangerous than a value that's obviously wrong, precisely because nothing about it looks wrong.</p>
         </div>
       </div>
 
@@ -439,7 +439,7 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>A number stored as text is silently excluded from most aggregates — check column types explicitly after every import, don't trust auto-detection.</li>
+          <li>A number stored as text is silently excluded from most aggregates â€” check column types explicitly after every import, don't trust auto-detection.</li>
           <li>A date in a different text format from the rest of its column will sort and filter wrong the moment it's mixed with the rest.</li>
         </ul>
       </div>
@@ -459,18 +459,18 @@
       <p>Every problem you find sorts into one of three bins, and picking the wrong bin is its own kind of error even when you've correctly spotted the problem.</p>
 
       <table class="kv">
-        <tr><td><b>Drop</b></td><td>An exact duplicate row. There is no information lost by removing it — the second copy adds nothing.</td></tr>
-        <tr><td><b>Fix</b></td><td>A value with an unambiguous correct form — a date in the wrong text format, a number stored as text, trailing whitespace, inconsistent branch-name casing. The correction is mechanical once identified.</td></tr>
-        <tr><td><b>Flag</b></td><td>Anything where the "correct" value isn't actually knowable from the data alone — a missing SKU, an outlier that might be real or might be an error, a sign that doesn't match its stated reason. These need a human decision, not a formula.</td></tr>
+        <tr><td><b>Drop</b></td><td>An exact duplicate row. There is no information lost by removing it â€” the second copy adds nothing.</td></tr>
+        <tr><td><b>Fix</b></td><td>A value with an unambiguous correct form â€” a date in the wrong text format, a number stored as text, trailing whitespace, inconsistent branch-name casing. The correction is mechanical once identified.</td></tr>
+        <tr><td><b>Flag</b></td><td>Anything where the "correct" value isn't actually knowable from the data alone â€” a missing SKU, an outlier that might be real or might be an error, a sign that doesn't match its stated reason. These need a human decision, not a formula.</td></tr>
       </table>
 
-      <p class="pull">The temptation with a "flag" problem is to quietly guess a fix so the workbook looks finished. Resist it — a wrong guess presented as a clean number is worse than an honest gap that's visibly marked as unresolved.</p>
+      <p class="pull">The temptation with a "flag" problem is to quietly guess a fix so the workbook looks finished. Resist it â€” a wrong guess presented as a clean number is worse than an honest gap that's visibly marked as unresolved.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Drop only what's truly redundant; fix only what has one unambiguous correct value; flag everything else for a human decision.</li>
-          <li>A confidently wrong guess is worse than a visibly flagged gap — never silently resolve genuine uncertainty.</li>
+          <li>A confidently wrong guess is worse than a visibly flagged gap â€” never silently resolve genuine uncertainty.</li>
         </ul>
       </div>
     </div>
@@ -486,12 +486,12 @@
     </div>
 
     <div class="flow">
-      <p>Six months from now, someone — quite possibly you — will ask why August's stock-adjustment total is what it is. If every cleaning decision you made lives only in your memory, that question has no good answer. A short, plain-language cleaning log fixes this permanently.</p>
+      <p>Six months from now, someone â€” quite possibly you â€” will ask why August's stock-adjustment total is what it is. If every cleaning decision you made lives only in your memory, that question has no good answer. A short, plain-language cleaning log fixes this permanently.</p>
 
       <div class="ex">
         <div class="ex-h">A cleaning log entry, done properly</div>
         <div class="ex-b">
-          <p style="color:var(--muted)">"Row 29 (Garki, qty -60,000): treated as a data entry error, corrected to -6 based on comparison with the branch's typical adjustment range for that SKU. Original value preserved in a separate column. — analyst, 24 Aug."</p>
+          <p style="color:var(--muted)">"Row 29 (Garki, qty -60,000): treated as a data entry error, corrected to -6 based on comparison with the branch's typical adjustment range for that SKU. Original value preserved in a separate column. â€” analyst, 24 Aug."</p>
         </div>
       </div>
 
@@ -500,14 +500,14 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Log every real correction: what changed, why, and what the original value was — not just the final "clean" number.</li>
+          <li>Log every real correction: what changed, why, and what the original value was â€” not just the final "clean" number.</li>
           <li>A number without a defensible cleaning log behind it can't really be trusted, however correct it happens to be.</li>
         </ul>
       </div>
 
       <div class="doit">
         <span>Before the drill</span>
-        <p>Have a spreadsheet tool open — this drill is hands-on with a real file, not a written exercise.</p>
+        <p>Have a spreadsheet tool open â€” this drill is hands-on with a real file, not a written exercise.</p>
       </div>
     </div>
   </div>
@@ -524,7 +524,7 @@
       <p>The practice workbook's "Raw Data" tab contains a real branch stock-adjustment export with nine planted problems, covering every category this module named: an exact duplicate, a near-duplicate that isn't, a near-duplicate that is, a wrong date format, an outlier, a type error, a sign mismatch, a missing key field, and an obvious data-entry mistake.</p>
 
       <ol class="numlist">
-        <li>Find and log all nine on the Findings Log tab — what's wrong, and what you'd do about it (drop, fix, or flag).</li>
+        <li>Find and log all nine on the Findings Log tab â€” what's wrong, and what you'd do about it (drop, fix, or flag).</li>
         <li>Calculate the total quantity adjusted, uncorrected, straight from the raw data.</li>
         <li>Calculate it again after your corrections, and note how much it moved and in which direction.</li>
         <li>Write one paragraph you'd send Chidi explaining the corrected number and naming anything you flagged rather than resolved.</li>
@@ -532,12 +532,12 @@
 
       <div class="aside">
         <span>What this drill is really testing</span>
-        <p>Whether you can tell the difference between the categories from lessons 4.2 and 4.4 under real conditions — a duplicate that isn't, a fix that's actually a flag in disguise — rather than mechanically "cleaning" everything the same way. There is a worked answer key on the fourth tab; do the drill first.</p>
+        <p>Whether you can tell the difference between the categories from lessons 4.2 and 4.4 under real conditions â€” a duplicate that isn't, a fix that's actually a flag in disguise â€” rather than mechanically "cleaning" everything the same way. There is a worked answer key on the fourth tab; do the drill first.</p>
       </div>
 
       <div class="doit">
         <span>Before module 5</span>
-        <p>Keep your corrected total and your reasoning — module 5 asks whether a change like this is actually statistically meaningful, or well within normal week-to-week noise.</p>
+        <p>Keep your corrected total and your reasoning â€” module 5 asks whether a change like this is actually statistically meaningful, or well within normal week-to-week noise.</p>
       </div>
     </div>
   </div>
@@ -546,8 +546,8 @@
 <footer>
   <div class="col">
     <div class="colophon">
-      <span>Module 04 of 10 · How to Be a Top-Notch Data Analyst</span>
-      <span>Draft · September 2026</span>
+      <span>Module 04 of 10 Â· How to Be a Top-Notch Data Analyst</span>
+      <span>Draft Â· September 2026</span>
     </div>
   </div>
 </footer>
@@ -580,7 +580,7 @@
         btn.addEventListener('click', async function () {
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Savingâ€¦';
       if (status) { status.textContent = ''; status.classList.remove('ok'); }
       try {
         const bytes = b64ToBytes(FILE.b64);
@@ -598,5 +598,6 @@
 })();
 </script>
 
+<script src="/auth.js" defer></script>
 </body>
 </html>

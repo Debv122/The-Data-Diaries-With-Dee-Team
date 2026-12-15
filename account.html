@@ -112,13 +112,15 @@ document.addEventListener('DOMContentLoaded', function () {
   DD.ready.then(function () {
     if (!DD.client) { $('who').textContent = 'Could not load the sign-in service. Refresh and try again.'; return; }
     if (!DD.user) { location.replace('/login?next=/account'); return; }
-    $('who').textContent = 'Signed in as ' + DD.user.email;
+    var meta = DD.user.user_metadata || {};
+    var displayName = meta.full_name || meta.name || '';
+    $('who').textContent = displayName ? ('Signed in as ' + displayName + ' (' + DD.user.email + ')') : ('Signed in as ' + DD.user.email);
     $('out').hidden = false;
     $('out').onclick = function () { DD.signOut().then(function () { location.replace('/'); }); };
     Promise.all([DD.myProgress(), DD.mySubmissions()]).then(function (rs) {
-      var prog = rs[0].data || [], subs = rs[1].data || [], C = DD.config.COURSES;
+      var prog = rs[0].data || [], subs = rs[1].data || [], C = DD.config.COURSES, A = DD.config.COURSE_ALIASES || {};
       Object.keys(C).forEach(function (k) {
-        var c = C[k], done = prog.filter(function (p) { return p.course == k; }).length, total = c.modules + 1, pct = Math.min(100, Math.round(done / total * 100));
+        var c = C[k], done = prog.filter(function (p) { return (A[p.course] || p.course) == k; }).length, total = c.modules + 1, pct = Math.min(100, Math.round(done / total * 100));
         var d = E('div', 'course'); d.appendChild(E('h2', '', c.title));
         var b = E('div', 'bar'); var i = E('i'); i.style.width = pct + '%'; b.appendChild(i); d.appendChild(b);
         d.appendChild(E('div', 'small', done + ' of ' + total + ' steps complete (modules + capstone)'));
@@ -127,9 +129,10 @@ document.addEventListener('DOMContentLoaded', function () {
       if (subs.length) {
         $('sh').hidden = false;
         subs.forEach(function (s) {
+          var ck = A[s.course] || s.course;
           var d = E('div', 'course');
-          d.appendChild(E('div', 'small', (C[s.course] ? C[s.course].title : s.course) + ' · ' + s.unit + ' · ' + new Date(s.created_at).toLocaleString()));
-          d.appendChild(E('pre', 'sub', s.body));
+          d.appendChild(E('div', 'small', (C[ck] ? C[ck].title : ck) + ' · ' + s.unit + ' · ' + new Date(s.updated_at).toLocaleString()));
+          d.appendChild(E('pre', 'sub', s.content));
           $('subs').appendChild(d);
         });
       }
