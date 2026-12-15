@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -302,6 +302,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="emberlern.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
@@ -316,7 +317,7 @@
       <span class="label">Module 06</span>
     </div>
     <h1>Power BI: from dataset to decision surface</h1>
-    <p class="standfirst">Seven lessons, about an hour and 20 minutes. You'll build a real Power BI model from Sahara Mart's actual three-month sales data — a proper star schema, not a single flat table.</p>
+    <p class="standfirst">Seven lessons, about an hour and 20 minutes. You'll build a real Power BI model from Sahara Mart's actual three-month sales data â€” a proper star schema, not a single flat table.</p>
 
     <nav class="toc">
       <a href="#l1"><i>6.1</i><span>The data model explained without jargon</span><u>12 min</u></a>
@@ -332,7 +333,7 @@
     <div class="dl-callout">
       <div class="dl-text">
         <b>Power BI dataset</b>
-        <span>Sahara Mart's real three-month sales data, built as a proper star schema — a Sales fact table plus Branches, Products and Calendar dimension tables. Import it into Power BI and build the relationships and measures yourself, exactly as this module describes. One .xlsx, five tabs, 8,908 transactions.</span>
+        <span>Sahara Mart's real three-month sales data, built as a proper star schema â€” a Sales fact table plus Branches, Products and Calendar dimension tables. Import it into Power BI and build the relationships and measures yourself, exactly as this module describes. One .xlsx, five tabs, 8,908 transactions.</span>
       </div>
       <button class="dl-btn" id="dl-m6" type="button">Save Power BI dataset (.xlsx)</button>
       <span class="dl-status" id="dl-m6-status"></span>
@@ -349,17 +350,17 @@
     </div>
 
     <div class="flow">
-      <p>The dataset for this module isn't one flat spreadsheet — it's four separate tables, deliberately, because that's how Power BI actually wants data structured. Understanding why is the whole foundation this module sits on.</p>
+      <p>The dataset for this module isn't one flat spreadsheet â€” it's four separate tables, deliberately, because that's how Power BI actually wants data structured. Understanding why is the whole foundation this module sits on.</p>
 
       <div class="ex">
         <div class="ex-h">Facts and dimensions, in plain terms</div>
         <table class="kv">
-          <tr><td><b>Fact table (Sales)</b></td><td>One row per transaction. This is where the numbers live — revenue, quantity. It's the biggest table by far, and it grows every day.</td></tr>
+          <tr><td><b>Fact table (Sales)</b></td><td>One row per transaction. This is where the numbers live â€” revenue, quantity. It's the biggest table by far, and it grows every day.</td></tr>
           <tr><td><b>Dimension tables (Branches, Products, Calendar)</b></td><td>One row per "thing you'd group or filter by." Small, stable tables that describe the fact table's rows without repeating that description on every single transaction.</td></tr>
         </table>
       </div>
 
-      <p>The reason this separation matters: if branch name, city, product category and price all lived directly inside the Sales table, every single transaction row would repeat "Lekki, Lagos" or "Beverages, ₦1,200" over and over — and the moment a branch is renamed, you'd need to update thousands of rows instead of one. A star schema — one fact table surrounded by small dimension tables — keeps each fact in exactly one place.</p>
+      <p>The reason this separation matters: if branch name, city, product category and price all lived directly inside the Sales table, every single transaction row would repeat "Lekki, Lagos" or "Beverages, â‚¦1,200" over and over â€” and the moment a branch is renamed, you'd need to update thousands of rows instead of one. A star schema â€” one fact table surrounded by small dimension tables â€” keeps each fact in exactly one place.</p>
 
       <p class="pull">Grain matters here just as it did in SQL: one row in Sales is one transaction. Get that wrong in your head and every relationship you build afterward will misbehave in ways that are hard to trace back to the cause.</p>
 
@@ -383,21 +384,21 @@
     </div>
 
     <div class="flow">
-      <p>Import all four tabs and Power BI won't automatically know that Sales.branch_id refers to Branches.branch_id — you have to build that relationship explicitly in Model view, dragging branch_id in Sales to branch_id in Branches. Skip this, or get the direction wrong, and totals silently misbehave.</p>
+      <p>Import all four tabs and Power BI won't automatically know that Sales.branch_id refers to Branches.branch_id â€” you have to build that relationship explicitly in Model view, dragging branch_id in Sales to branch_id in Branches. Skip this, or get the direction wrong, and totals silently misbehave.</p>
 
       <div class="ex">
         <div class="ex-h">The direction matters</div>
         <div class="ex-b">
-          <p style="color:var(--muted)">A relationship should flow many-to-one: many Sales rows relate to one Branches row. Power BI defaults to this correctly most of the time when you drag the join — but if you ever see a warning about "many-to-many," stop and check which table actually has one row per key before proceeding, because a many-to-many relationship changes how totals filter in ways that are easy to miss until a number looks subtly wrong.</p>
+          <p style="color:var(--muted)">A relationship should flow many-to-one: many Sales rows relate to one Branches row. Power BI defaults to this correctly most of the time when you drag the join â€” but if you ever see a warning about "many-to-many," stop and check which table actually has one row per key before proceeding, because a many-to-many relationship changes how totals filter in ways that are easy to miss until a number looks subtly wrong.</p>
         </div>
       </div>
 
-      <p>Once all three relationships (to Branches, Products, and Calendar) are built correctly, filtering your dashboard by branch, category, or date range works everywhere at once — that's the entire point of the model, and it's why this setup step, done once, saves rebuilding filter logic in every visual individually.</p>
+      <p>Once all three relationships (to Branches, Products, and Calendar) are built correctly, filtering your dashboard by branch, category, or date range works everywhere at once â€” that's the entire point of the model, and it's why this setup step, done once, saves rebuilding filter logic in every visual individually.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Build every relationship explicitly in Model view — don't assume Power BI inferred it correctly from column names alone.</li>
+          <li>Build every relationship explicitly in Model view â€” don't assume Power BI inferred it correctly from column names alone.</li>
           <li>A correctly built relationship is what makes one filter (branch, date, category) apply consistently across every visual on the page.</li>
         </ul>
       </div>
@@ -414,23 +415,23 @@
     </div>
 
     <div class="flow">
-      <p>Two ways to add a calculation in Power BI, and choosing wrong is the most common beginner mistake. A calculated column computes a value for every row, stored permanently — expensive, and usually unnecessary. A measure computes on the fly, in response to whatever filter is currently applied — cheap, flexible, and almost always what you actually want.</p>
+      <p>Two ways to add a calculation in Power BI, and choosing wrong is the most common beginner mistake. A calculated column computes a value for every row, stored permanently â€” expensive, and usually unnecessary. A measure computes on the fly, in response to whatever filter is currently applied â€” cheap, flexible, and almost always what you actually want.</p>
 
       <div class="ex">
         <div class="ex-h">Total Revenue, done right</div>
         <div class="ex-b">
           <p><span class="mono">Total Revenue = SUM(Sales[revenue])</span></p>
-          <p style="color:var(--muted);font-size:.9rem">This is a measure. It doesn't store a value anywhere — it recalculates instantly whenever a filter (branch, date range, category) changes, which is exactly the behaviour a dashboard needs.</p>
+          <p style="color:var(--muted);font-size:.9rem">This is a measure. It doesn't store a value anywhere â€” it recalculates instantly whenever a filter (branch, date range, category) changes, which is exactly the behaviour a dashboard needs.</p>
         </div>
       </div>
 
-      <p>A calculated column would make sense for something genuinely per-row and static — a "Price Band" label derived from unit_price, say. Almost everything you'll build in this module — totals, averages, percentages, comparisons — belongs as a measure, not a column.</p>
+      <p>A calculated column would make sense for something genuinely per-row and static â€” a "Price Band" label derived from unit_price, say. Almost everything you'll build in this module â€” totals, averages, percentages, comparisons â€” belongs as a measure, not a column.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Default to a measure. Use a calculated column only for something genuinely fixed per row.</li>
-          <li>A measure recalculates live against whatever filter is applied — that's what makes a dashboard interactive rather than static.</li>
+          <li>A measure recalculates live against whatever filter is applied â€” that's what makes a dashboard interactive rather than static.</li>
         </ul>
       </div>
     </div>
@@ -446,23 +447,23 @@
     </div>
 
     <div class="flow">
-      <p>"How's this month doing compared to last month" needs the Calendar table you imported — this is exactly why a proper date dimension exists rather than relying on the raw dates buried in Sales.</p>
+      <p>"How's this month doing compared to last month" needs the Calendar table you imported â€” this is exactly why a proper date dimension exists rather than relying on the raw dates buried in Sales.</p>
 
       <div class="ex">
         <div class="ex-h">A month-over-month comparison measure</div>
         <div class="ex-b">
           <p><span class="mono">Revenue Last Month = CALCULATE([Total Revenue], DATEADD(Calendar[date], -1, MONTH))</span></p>
-          <p style="color:var(--muted);font-size:.9rem">CALCULATE changes the filter context; DATEADD shifts the date filter back one month. This pattern — CALCULATE wrapping a time-shift function — is the backbone of nearly every time-intelligence measure you'll ever write.</p>
+          <p style="color:var(--muted);font-size:.9rem">CALCULATE changes the filter context; DATEADD shifts the date filter back one month. This pattern â€” CALCULATE wrapping a time-shift function â€” is the backbone of nearly every time-intelligence measure you'll ever write.</p>
         </div>
       </div>
 
-      <p>Build the reverse comparison too: <span class="mono">MoM Change % = DIVIDE([Total Revenue] - [Revenue Last Month], [Revenue Last Month])</span>. DIVIDE, not a plain slash, matters here — it handles a divide-by-zero gracefully (returning blank instead of an error) for any branch or period with no prior data.</p>
+      <p>Build the reverse comparison too: <span class="mono">MoM Change % = DIVIDE([Total Revenue] - [Revenue Last Month], [Revenue Last Month])</span>. DIVIDE, not a plain slash, matters here â€” it handles a divide-by-zero gracefully (returning blank instead of an error) for any branch or period with no prior data.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Time intelligence measures need a real Calendar table — build one rather than relying on raw dates in the fact table.</li>
-          <li>Use DIVIDE instead of the / operator in DAX — it avoids errors when the denominator is zero.</li>
+          <li>Time intelligence measures need a real Calendar table â€” build one rather than relying on raw dates in the fact table.</li>
+          <li>Use DIVIDE instead of the / operator in DAX â€” it avoids errors when the denominator is zero.</li>
         </ul>
       </div>
     </div>
@@ -478,12 +479,12 @@
     </div>
 
     <div class="flow">
-      <p>Chidi has ten seconds, standing up, between meetings. A dashboard with fourteen visuals crammed onto one page fails him completely, however accurate every number on it is — the same lesson from module 2.4's pivot-table discipline, applied at dashboard scale.</p>
+      <p>Chidi has ten seconds, standing up, between meetings. A dashboard with fourteen visuals crammed onto one page fails him completely, however accurate every number on it is â€” the same lesson from module 2.4's pivot-table discipline, applied at dashboard scale.</p>
 
       <div class="ex">
         <div class="ex-h">A one-page ops dashboard that actually works</div>
         <ol class="numlist">
-          <li><strong>Three or four KPI cards at the top.</strong> Total revenue, MoM change, top branch, worst branch — the headline, in the first half-second of looking.</li>
+          <li><strong>Three or four KPI cards at the top.</strong> Total revenue, MoM change, top branch, worst branch â€” the headline, in the first half-second of looking.</li>
           <li><strong>One chart that shows the trend.</strong> Revenue by day or week, so a dip or spike is visible without reading numbers.</li>
           <li><strong>One breakdown that shows where.</strong> Revenue by branch, sorted, so the "who's dragging this down" question is answered without a follow-up.</li>
           <li><strong>Filters at the top, not buried.</strong> Date range and branch, visible and obvious, so Chidi can self-serve a follow-up question himself.</li>
@@ -495,7 +496,7 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Design for a ten-second glance: a few KPI cards, one trend, one breakdown, filters visible — not comprehensive coverage.</li>
+          <li>Design for a ten-second glance: a few KPI cards, one trend, one breakdown, filters visible â€” not comprehensive coverage.</li>
           <li>Every additional visual has a real cost in attention, not just screen space.</li>
         </ul>
       </div>
@@ -512,16 +513,16 @@
     </div>
 
     <div class="flow">
-      <p>A dashboard that only updates when you personally open Power BI Desktop and hit refresh is a dashboard that will be stale the one week you're on leave. Publishing to the Power BI service and setting a scheduled refresh — daily, against the live source once one exists — is what turns a one-off report into a real operational tool.</p>
+      <p>A dashboard that only updates when you personally open Power BI Desktop and hit refresh is a dashboard that will be stale the one week you're on leave. Publishing to the Power BI service and setting a scheduled refresh â€” daily, against the live source once one exists â€” is what turns a one-off report into a real operational tool.</p>
 
       <h3>Row-level security, briefly</h3>
 
-      <p>Sahara Mart's nine branch managers should each see their own branch's numbers, not all nine — that's Row-Level Security (RLS), a rule applied at the data level so the same published report shows different rows to different viewers automatically, rather than maintaining nine separate copies of the same dashboard.</p>
+      <p>Sahara Mart's nine branch managers should each see their own branch's numbers, not all nine â€” that's Row-Level Security (RLS), a rule applied at the data level so the same published report shows different rows to different viewers automatically, rather than maintaining nine separate copies of the same dashboard.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Publish and schedule refresh — a dashboard that requires manual refresh will go stale the moment you're unavailable.</li>
+          <li>Publish and schedule refresh â€” a dashboard that requires manual refresh will go stale the moment you're unavailable.</li>
           <li>Row-Level Security lets one published report serve different audiences their own slice, instead of maintaining separate copies.</li>
         </ul>
       </div>
@@ -538,34 +539,34 @@
     </div>
 
     <div class="flow">
-      <p>It will happen — a branch manager insists their branch's number on the dashboard is wrong. The wrong response is either defensive certainty ("the dashboard is correct") or immediate capitulation ("let me fix that"). The right response is verification, out loud, together.</p>
+      <p>It will happen â€” a branch manager insists their branch's number on the dashboard is wrong. The wrong response is either defensive certainty ("the dashboard is correct") or immediate capitulation ("let me fix that"). The right response is verification, out loud, together.</p>
 
       <div class="ex">
         <div class="ex-h">The verification sequence</div>
         <ol class="numlist">
-          <li>Ask what number they expected, and where it came from — their own till report, a memory, a different system entirely?</li>
-          <li>Check the filter state of the dashboard when they looked at it — a wrong date range or an accidentally-applied filter from a previous session is the single most common cause of "wrong" numbers.</li>
-          <li>If the filters are right and the numbers still disagree, trace the dashboard's number back through the DAX measure to the raw Sales rows for that branch and period — actually run the underlying query, don't just re-eyeball the visual.</li>
-          <li>Report back either "confirmed correct, here's why" or "found the actual error, here's the fix and when it'll be live" — never leave the disagreement unresolved and unspoken.</li>
+          <li>Ask what number they expected, and where it came from â€” their own till report, a memory, a different system entirely?</li>
+          <li>Check the filter state of the dashboard when they looked at it â€” a wrong date range or an accidentally-applied filter from a previous session is the single most common cause of "wrong" numbers.</li>
+          <li>If the filters are right and the numbers still disagree, trace the dashboard's number back through the DAX measure to the raw Sales rows for that branch and period â€” actually run the underlying query, don't just re-eyeball the visual.</li>
+          <li>Report back either "confirmed correct, here's why" or "found the actual error, here's the fix and when it'll be live" â€” never leave the disagreement unresolved and unspoken.</li>
         </ol>
       </div>
 
       <div class="aside">
         <span>Why this matters more than getting it right the first time</span>
-        <p>Every dashboard will eventually be challenged. How you handle the challenge — calmly, systematically, without defensiveness — is what determines whether people keep trusting the dashboard afterward, more than whether this particular instance turned out to be a real bug or a misunderstanding.</p>
+        <p>Every dashboard will eventually be challenged. How you handle the challenge â€” calmly, systematically, without defensiveness â€” is what determines whether people keep trusting the dashboard afterward, more than whether this particular instance turned out to be a real bug or a misunderstanding.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Verify systematically — expected number, filter state, then trace back to raw data — rather than defending or capitulating immediately.</li>
+          <li>Verify systematically â€” expected number, filter state, then trace back to raw data â€” rather than defending or capitulating immediately.</li>
           <li>Always close the loop with a clear answer, whether the dashboard was right or a real bug was found.</li>
         </ul>
       </div>
 
       <div class="doit">
         <span>Before the drill</span>
-        <p>Have Power BI Desktop installed and the dataset imported — this drill is a real build, not a written exercise.</p>
+        <p>Have Power BI Desktop installed and the dataset imported â€” this drill is a real build, not a written exercise.</p>
       </div>
     </div>
   </div>
@@ -585,18 +586,18 @@
         <li>Build the star schema: import all four tables, create the three relationships correctly.</li>
         <li>Write four measures: Total Revenue, Total Revenue Last Month, MoM Change %, and Average Basket Size (excluding VOIDs).</li>
         <li>Build the one-page dashboard from lesson 6.5's template: KPI cards, a trend chart, a branch breakdown, visible filters.</li>
-        <li>Write down, for each number on the page, exactly what it counts and what it excludes — as if handing this to Chidi cold.</li>
+        <li>Write down, for each number on the page, exactly what it counts and what it excludes â€” as if handing this to Chidi cold.</li>
         <li>Pick your Total Revenue KPI card and trace it back by hand to a raw SUM over the Sales table filtered the same way, confirming the two numbers match exactly.</li>
       </ol>
 
       <div class="aside">
         <span>What this drill is really testing</span>
-        <p>Whether the whole module comes together as one working thing — a correct model, measures that use CALCULATE and DIVIDE properly, a page designed for a ten-second glance, and the discipline from lesson 6.7 to actually verify a number rather than just trust that it looks right.</p>
+        <p>Whether the whole module comes together as one working thing â€” a correct model, measures that use CALCULATE and DIVIDE properly, a page designed for a ten-second glance, and the discipline from lesson 6.7 to actually verify a number rather than just trust that it looks right.</p>
       </div>
 
       <div class="doit">
         <span>Before module 7</span>
-        <p>Keep this Power BI file — module 7 automates the manual report you built by hand back in module 2, using Python, and the same underlying data shows up again from a different angle.</p>
+        <p>Keep this Power BI file â€” module 7 automates the manual report you built by hand back in module 2, using Python, and the same underlying data shows up again from a different angle.</p>
       </div>
     </div>
   </div>
@@ -605,8 +606,8 @@
 <footer>
   <div class="col">
     <div class="colophon">
-      <span>Module 06 of 10 · How to Be a Top-Notch Data Analyst</span>
-      <span>Draft · September 2026</span>
+      <span>Module 06 of 10 Â· How to Be a Top-Notch Data Analyst</span>
+      <span>Draft Â· September 2026</span>
     </div>
   </div>
 </footer>
@@ -639,7 +640,7 @@
         btn.addEventListener('click', async function () {
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Savingâ€¦';
       if (status) { status.textContent = ''; status.classList.remove('ok'); }
       try {
         const bytes = b64ToBytes(FILE.b64);
@@ -657,5 +658,6 @@
 })();
 </script>
 
+<script src="/auth.js" defer></script>
 </body>
 </html>

@@ -4,52 +4,50 @@
 (function () {
   'use strict';
 
-  // ====== 1. FILL THESE IN (Supabase > Project Settings > API). Both are PUBLIC values, safe in the browser.
+  // ====== 1. SUPABASE CONFIG (Supabase > Project Settings > API). Both are PUBLIC values, safe in the browser.
+  // Replace SUPABASE_URL and SUPABASE_ANON_KEY with your own project values if you switch Supabase projects.
   var CONFIG = {
     SUPABASE_URL: 'https://agudnmzrbvrqtpsxcugl.supabase.co',
     SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFndWRubXpyYnZycXRwc3hjdWdsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMDY2MzgsImV4cCI6MjEwNjY4MjYzOH0.0yA7CRGl1jLYa6Yf-FNZQDsufuzvkP7Ii-IUtlF6MZU', // anon public key, NEVER the service_role key
-    GOOGLE_LOGIN: false,   // leave false. Set true only after enabling Google in Supabase (see guide)
+    GOOGLE_LOGIN: true,    // Google OAuth enabled on frontend; configure Google Client ID/Secret in Supabase Dashboard (see supabase/schema.sql)
     FREE_MODULES: 3,       // modules 1..N stay open to everyone; later modules and capstones need an account
-    // Course ids come from the file names: course-01-module-04.html -> "01", course-cyber-module-02.html -> "cyber".
-    // modules = number of modules (a capstone counts as one extra step).
-    // Checked 2026-10-04 against the Emberlern catalogue (the source curriculum this site's courses were built from):
-    //   01 Data Analyst: 10 modules + capstone  -- matches, unchanged.
-    //   03 Assistant (VA): 10 modules + capstone -- matches, unchanged.
-    //   04 Ticket (Customer Support): 10 modules + capstone -- ADDED, was missing.
-    //   02 AI Ops: catalogue says 8 modules + capstone, but the guide flagged that this repo's
-    //              course-02-module-xx files already go up to module-10. UNRESOLVED -- see note below.
-    //              Left at 8 here; raise to 10 ONLY once you've confirmed modules 09-10 have real
-    //              lesson content (not blank/placeholder pages), otherwise free visitors get sent to empty pages.
+    // Course IDs match the file names and routes from the main site:
+    //   03 -> How to Be a Top-Notch Data Analyst (/course-03-module-01 .. -10, /course-03-capstone)
+    //   01 -> The Assistant They Can't Replace (/course-01, /course-01-module-01 .. -10, /course-01-capstone)
+    //   02 -> The Ticket That Doesn't Come Back (/course-02, /course-02-module-02 .. -10, /course-02-capstone)
+    //   cyber -> Cyber Security Fundamentals (/course-cyber, /course-cyber-module-01, /course-cyber-capstone)
     COURSES: {
-      '01':    { title: 'How to Be a Top-Notch Data Analyst',   modules: 10, url: '/course-01' },
-      '02':    { title: 'AI for Business Operations',           modules: 8,  url: '/course-02' }, // see note above - unresolved 8 vs 10
-      '03':    { title: "The Assistant They Can't Replace",     modules: 10, url: '/course-03-module-01' },
-      '04':    { title: "The Ticket That Doesn't Come Back",    modules: 10, url: '/course-04-module-01' },
-      'cyber': { title: 'Cyber Security Fundamentals',          modules: 8,  url: '/course-cyber' }
-    }
+      '03':    { title: 'How to Be a Top-Notch Data Analyst', modules: 10, url: '/course-03-module-01' },
+      '01':    { title: "The Assistant They Can't Replace",   modules: 10, url: '/course-01' },
+      '02':    { title: "The Ticket That Doesn't Come Back",  modules: 10, url: '/course-02' },
+      'cyber': { title: 'Cyber Security Fundamentals',        modules: 8,  url: '/course-cyber' }
+    },
+    COURSE_ALIASES: { '04': '02' }
   };
   // ======
 
   var configured = CONFIG.SUPABASE_URL.indexOf('http') === 0 && CONFIG.SUPABASE_ANON_KEY.length > 40;
   var path = location.pathname.replace(/\.html$/, '');
   var m = path.match(/\/course-([a-z0-9]+)-(?:module-(\d+)|(capstone))$/);
-  var page = m ? { course: m[1], unit: m[3] ? 'capstone' : 'module-' + ('0' + parseInt(m[2], 10)).slice(-2),
+  var rawCourse = m ? m[1] : null;
+  var normCourse = rawCourse && CONFIG.COURSE_ALIASES && CONFIG.COURSE_ALIASES[rawCourse] ? CONFIG.COURSE_ALIASES[rawCourse] : rawCourse;
+  var page = m ? { course: normCourse, unit: m[3] ? 'capstone' : 'module-' + ('0' + parseInt(m[2], 10)).slice(-2),
                    num: m[3] ? 99 : parseInt(m[2], 10) } : null;
   var gated = !!(page && page.num > CONFIG.FREE_MODULES);
 
   var css = '' +
     '.dd-gated body>*:not(#dd-gate):not(#dd-bar){display:none!important}' +
-    '#dd-gate{max-width:520px;margin:12vh auto;padding:32px;border:1px solid rgba(25,20,32,.2);border-radius:14px;background:#FBF8FA;color:#2E2733;font:17px/1.6 Inter,system-ui,sans-serif;text-align:center}' +
-    '#dd-gate h2{font:400 1.6rem Fraunces,Georgia,serif;color:#191420;margin:0 0 10px}' +
-    '.dd-btn{display:inline-block;border:0;border-radius:8px;background:#B0522F;color:#fff;padding:11px 20px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}' +
-    '.dd-btn.alt{background:transparent;color:#B0522F;border:1px solid #B0522F}' +
-    '#dd-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#191420;color:#F6F0F3;font:14px/1.4 Inter,system-ui,sans-serif;padding:10px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.25)}' +
+    '#dd-gate{max-width:520px;margin:12vh auto;padding:32px;border:1px solid rgba(27,35,230,.18);border-radius:16px;background:#ffffff;color:#1e293b;font:16px/1.6 "Plus Jakarta Sans",Inter,system-ui,sans-serif;text-align:center;box-shadow:0 20px 50px -24px rgba(7,16,51,.25)}' +
+    '#dd-gate h2{font:800 1.55rem "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#071033;margin:0 0 10px}' +
+    '.dd-btn{display:inline-block;border:0;border-radius:10px;background:#1b23e6;color:#fff;padding:11px 20px;font:700 14.5px "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}' +
+    '.dd-btn.alt{background:transparent;color:#1b23e6;border:1px solid #1b23e6}' +
+    '#dd-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#071033;color:#f1f5ff;font:14px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif;padding:10px 16px;box-shadow:0 -4px 20px rgba(4,10,30,.35);border-top:1px solid rgba(147,197,253,.18)}' +
     '#dd-bar .row{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}' +
-    '#dd-bar a{color:#E4906F}' +
-    '#dd-bar .dd-btn{padding:8px 14px;font-size:14px}' +
-    '#dd-bar textarea{width:100%;min-height:120px;margin-top:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#100C13;color:#F6F0F3;padding:10px;font:15px/1.5 Inter,system-ui,sans-serif}' +
+    '#dd-bar a{color:#93c5fd}' +
+    '#dd-bar .dd-btn{padding:8px 14px;font-size:13.5px}' +
+    '#dd-bar textarea{width:100%;min-height:120px;margin-top:10px;border-radius:10px;border:1px solid rgba(147,197,253,.28);background:#0c173d;color:#f1f5ff;padding:10px;font:15px/1.5 "Plus Jakarta Sans",Inter,system-ui,sans-serif}' +
     '#dd-panel{max-width:860px;margin:0 auto;display:none}#dd-panel.open{display:block}' +
-    '.dd-pill{position:fixed;top:12px;right:12px;z-index:9999;background:#191420;color:#F6F0F3!important;border-radius:999px;padding:8px 14px;font:600 13px Inter,system-ui,sans-serif;text-decoration:none}';
+    '.dd-pill{position:fixed;top:12px;right:12px;z-index:9999;background:#071033;color:#f1f5ff!important;border:1px solid rgba(147,197,253,.25);border-radius:999px;padding:8px 14px;font:600 13px "Plus Jakarta Sans",Inter,system-ui,sans-serif;text-decoration:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   if (configured && gated) document.documentElement.classList.add('dd-gated');
   var buf = page && configured ? 1 : 0; void buf;
@@ -97,15 +95,21 @@
   // ---- nav link ("Sign in" / "My courses")
   function addNavLink() {
     var label = DD.user ? 'My courses' : 'Sign in';
+    var topActions = document.querySelector('.top-actions');
+    if (topActions) {
+      var signInBtn = topActions.querySelector('.btn-signin');
+      if (signInBtn && DD.user) signInBtn.style.display = 'none';
+      return;
+    }
     var ul = document.querySelector('ul.nav-links'), nav = document.querySelector('.nav-links');
     if (document.getElementById('dd-nav')) return;
-    if (ul) { var li = el('li'); var a = el('a', { id: 'dd-nav', href: '/account' }, label); li.appendChild(a); ul.insertBefore(li, ul.lastElementChild); return; }
-    if (nav) { nav.appendChild(el('a', { id: 'dd-nav', href: '/account' }, label)); return; }
+    if (ul) { var li = el('li'); var a = el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login' }, label); li.appendChild(a); ul.insertBefore(li, ul.lastElementChild); return; }
+    if (nav) { nav.appendChild(el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login' }, label)); return; }
     var strip = document.body.firstElementChild;
     if (strip && strip.tagName === 'DIV' && /Emberlern/.test(strip.textContent) && strip.textContent.length < 120) {
-      var a2 = el('a', { id: 'dd-nav', href: '/account', style: 'float:right;color:#E8734A;text-decoration:none' }, label); strip.appendChild(a2); return;
+      var a2 = el('a', { id: 'dd-nav', href: DD.user ? '/account' : '/login', style: 'float:right;color:#E8734A;text-decoration:none' }, label); strip.appendChild(a2); return;
     }
-    if (!/\/(login|account)$/.test(path)) document.body.appendChild(el('a', { id: 'dd-nav', class: 'dd-pill', href: '/account' }, label));
+    if (!/\/(login|account)$/.test(path)) document.body.appendChild(el('a', { id: 'dd-nav', class: 'dd-pill', href: DD.user ? '/account' : '/login' }, label));
   }
 
   // ---- gate + progress bar on course pages
@@ -156,14 +160,14 @@
     doneBtn.onclick = function () {
       doneBtn.disabled = true;
       var q = done ? DD.client.from('progress').delete().eq('course', page.course).eq('unit', page.unit)
-                   : DD.client.from('progress').upsert({ user_id: DD.user.id, course: page.course, unit: page.unit });
+                   : DD.client.from('progress').upsert({ user_id: DD.user.id, course: page.course, unit: page.unit }, { onConflict: 'user_id,course,unit' });
       q.then(function (r) { doneBtn.disabled = false; if (!r.error) { done = !done; paint(); } else { msg.textContent = 'Could not save: ' + r.error.message; } });
     };
     subBtn.onclick = function () { panel.classList.toggle('open'); };
     save.onclick = function () {
       var text = ta.value.trim(); if (!text) { note.textContent = 'Write something first.'; return; }
       save.disabled = true; note.textContent = 'Saving...';
-      DD.client.from('submissions').upsert({ user_id: DD.user.id, course: page.course, unit: page.unit, content: text, updated_at: new Date().toISOString() })
+      DD.client.from('submissions').upsert({ user_id: DD.user.id, course: page.course, unit: page.unit, content: text, updated_at: new Date().toISOString() }, { onConflict: 'user_id,course,unit' })
         .then(function (r) { save.disabled = false; note.textContent = r.error ? 'Could not save: ' + r.error.message : 'Saved.'; });
     };
   }

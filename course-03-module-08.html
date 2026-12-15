@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -302,6 +302,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="emberlern.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
@@ -316,7 +317,7 @@
       <span class="label">Module 08</span>
     </div>
     <h1>Working with AI without losing the plot</h1>
-    <p class="standfirst">Five lessons, about 55 minutes. AI will draft your SQL, your formulas, your Python — the skill this module teaches is catching what it gets confidently wrong.</p>
+    <p class="standfirst">Five lessons, about 55 minutes. AI will draft your SQL, your formulas, your Python â€” the skill this module teaches is catching what it gets confidently wrong.</p>
 
     <nav class="toc">
       <a href="#l1"><i>8.1</i><span>What language models are genuinely good and bad at in analysis</span><u>11 min</u></a>
@@ -330,7 +331,7 @@
     <div class="dl-callout">
       <div class="dl-text">
         <b>Module 8 worksheets</b>
-        <span>Real AI-drafted SQL and Excel formulas, some correct and some confidently wrong — practice catching the difference, plus a three-way reconciliation template. One .docx, five pages.</span>
+        <span>Real AI-drafted SQL and Excel formulas, some correct and some confidently wrong â€” practice catching the difference, plus a three-way reconciliation template. One .docx, five pages.</span>
       </div>
       <button class="dl-btn" id="dl-m8" type="button">Save worksheets (.docx)</button>
       <span class="dl-status" id="dl-m8-status"></span>
@@ -347,20 +348,20 @@
     </div>
 
     <div class="flow">
-      <p>An AI tool is excellent at pattern-completing syntax — drafting a plausible SQL query, a plausible Excel formula, a plausible pandas snippet, instantly, from a rough description. It is not reliably good at knowing whether that syntax is correct against your specific schema, your specific data's quirks, or the business rule Chidi actually meant.</p>
+      <p>An AI tool is excellent at pattern-completing syntax â€” drafting a plausible SQL query, a plausible Excel formula, a plausible pandas snippet, instantly, from a rough description. It is not reliably good at knowing whether that syntax is correct against your specific schema, your specific data's quirks, or the business rule Chidi actually meant.</p>
 
       <table class="kv">
         <tr><td><b>Genuinely strong at</b></td><td>Drafting syntax fast, explaining unfamiliar code, suggesting approaches you hadn't considered, catching typos in code you show it.</td></tr>
         <tr><td><b>Unreliable at</b></td><td>Knowing your actual schema without being shown it, knowing which of two plausible interpretations of a vague request is right, catching its own logical errors, admitting uncertainty unprompted.</td></tr>
       </table>
 
-      <p class="pull">The tool is fast and confident regardless of whether it's right. Confidence was never the signal to trust — checking always was, and that hasn't changed.</p>
+      <p class="pull">The tool is fast and confident regardless of whether it's right. Confidence was never the signal to trust â€” checking always was, and that hasn't changed.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Use AI for drafting speed and explanation, not as a substitute for verifying correctness against your actual data.</li>
-          <li>Confident-sounding output is not evidence of correct output — this was true before AI tools and remains true now.</li>
+          <li>Confident-sounding output is not evidence of correct output â€” this was true before AI tools and remains true now.</li>
         </ul>
       </div>
     </div>
@@ -376,22 +377,22 @@
     </div>
 
     <div class="flow">
-      <p>An AI-drafted query for "total revenue by branch this month" might genuinely be perfect — or it might quietly omit the VOID filter from lesson 3.2, or join to promotions the naive way from lesson 3.3. It reads exactly the same either way: clean, confident SQL.</p>
+      <p>An AI-drafted query for "total revenue by branch this month" might genuinely be perfect â€” or it might quietly omit the VOID filter from lesson 3.2, or join to promotions the naive way from lesson 3.3. It reads exactly the same either way: clean, confident SQL.</p>
 
       <div class="ex">
         <div class="ex-h">A drafted query, and the check it needs</div>
         <div class="ex-b">
           <p style="color:var(--muted)">AI drafts: <span class="mono">SELECT branch_id, SUM(revenue) FROM transactions GROUP BY branch_id;</span></p>
-          <p style="color:var(--muted);font-size:.9rem">This is syntactically correct and will run without error. It is also missing the transaction_type filter entirely — a mistake this whole course has spent modules 3 and 4 training you to catch. The AI didn't know Sahara Mart has VOID rows unless told; it drafted the most generic reasonable-looking version of the question.</p>
+          <p style="color:var(--muted);font-size:.9rem">This is syntactically correct and will run without error. It is also missing the transaction_type filter entirely â€” a mistake this whole course has spent modules 3 and 4 training you to catch. The AI didn't know Sahara Mart has VOID rows unless told; it drafted the most generic reasonable-looking version of the question.</p>
         </div>
       </div>
 
-      <p>The discipline: treat every AI-drafted query or formula exactly as you'd treat one copy-pasted from a stranger online — plausible until independently checked against a small, known-correct case you can verify by hand.</p>
+      <p>The discipline: treat every AI-drafted query or formula exactly as you'd treat one copy-pasted from a stranger online â€” plausible until independently checked against a small, known-correct case you can verify by hand.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>An AI-drafted query is often missing context it was never given — like a VOID filter it didn't know existed.</li>
+          <li>An AI-drafted query is often missing context it was never given â€” like a VOID filter it didn't know existed.</li>
           <li>Check any drafted formula or query against a small case you can verify by hand before trusting it at scale.</li>
         </ul>
       </div>
@@ -413,13 +414,13 @@
       <div class="ex">
         <div class="ex-h">The three checks, worked</div>
         <ol class="numlist">
-          <li><strong>Sanity check.</strong> Nine branches, roughly ₦4M each per month feels right for revenue — does the AI-assisted total land in that ballpark, or is it off by an order of magnitude?</li>
+          <li><strong>Sanity check.</strong> Nine branches, roughly â‚¦4M each per month feels right for revenue â€” does the AI-assisted total land in that ballpark, or is it off by an order of magnitude?</li>
           <li><strong>Cross-check with a different method.</strong> If a pandas script and an Excel SUMIFS both compute the same total independently, agreement between two different tools built two different ways is real evidence of correctness.</li>
           <li><strong>Spot-check against raw rows.</strong> Pull five real transactions for one branch by hand and confirm they sum to something consistent with the reported total's implied average.</li>
         </ol>
       </div>
 
-      <p class="pull">Three independent checks that agree is genuinely strong evidence. One AI-generated number that merely looks plausible is not evidence at all — it's a guess dressed in confident formatting.</p>
+      <p class="pull">Three independent checks that agree is genuinely strong evidence. One AI-generated number that merely looks plausible is not evidence at all â€” it's a guess dressed in confident formatting.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
@@ -441,17 +442,17 @@
     </div>
 
     <div class="flow">
-      <p>This is the use case AI tools are genuinely most reliable at: given a query, formula, or script you didn't write, ask it to explain what the code actually does, step by step. You're not trusting it to be correct about the business — you're using it to shortcut reading unfamiliar syntax, which is a much lower-stakes, more verifiable task.</p>
+      <p>This is the use case AI tools are genuinely most reliable at: given a query, formula, or script you didn't write, ask it to explain what the code actually does, step by step. You're not trusting it to be correct about the business â€” you're using it to shortcut reading unfamiliar syntax, which is a much lower-stakes, more verifiable task.</p>
 
       <div class="aside">
         <span>Still verify the explanation, lightly</span>
-        <p>Even here, check the explanation against a small piece of actual output — if it claims a query filters out VOID transactions, confirm that by looking at the actual WHERE clause yourself, rather than trusting the paraphrase blind. It's usually right about mechanical explanation; it's worth the ten seconds to confirm anyway.</p>
+        <p>Even here, check the explanation against a small piece of actual output â€” if it claims a query filters out VOID transactions, confirm that by looking at the actual WHERE clause yourself, rather than trusting the paraphrase blind. It's usually right about mechanical explanation; it's worth the ten seconds to confirm anyway.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Explaining unfamiliar code is a strong, low-risk use for AI — much safer than trusting it to write new logic unchecked.</li>
+          <li>Explaining unfamiliar code is a strong, low-risk use for AI â€” much safer than trusting it to write new logic unchecked.</li>
           <li>Still spot-check the explanation against the actual code, briefly, rather than trusting the paraphrase blind.</li>
         </ul>
       </div>
@@ -468,7 +469,7 @@
     </div>
 
     <div class="flow">
-      <p>Sahara Mart's raw transaction data likely contains nothing individually sensitive — but a customer loyalty export with names, phone numbers and purchase history is a different matter entirely, and pasting a sample of it into a public AI chat tool to "just check the formula" is a real data exposure, not a hypothetical one.</p>
+      <p>Sahara Mart's raw transaction data likely contains nothing individually sensitive â€” but a customer loyalty export with names, phone numbers and purchase history is a different matter entirely, and pasting a sample of it into a public AI chat tool to "just check the formula" is a real data exposure, not a hypothetical one.</p>
 
       <div class="ex">
         <div class="ex-h">A safe substitute habit</div>
@@ -483,13 +484,13 @@
         <div class="k-h">Keep this</div>
         <ul>
           <li>Never paste real customer, financial, or employee data into a public AI tool, even for a "quick check."</li>
-          <li>Build small fake sample data with the same structure to debug against instead — same logic, no exposure.</li>
+          <li>Build small fake sample data with the same structure to debug against instead â€” same logic, no exposure.</li>
         </ul>
       </div>
 
       <div class="doit">
         <span>Before the drill</span>
-        <p>The worksheet pack has the AI-drafted queries you'll be reviewing — open it before you start.</p>
+        <p>The worksheet pack has the AI-drafted queries you'll be reviewing â€” open it before you start.</p>
       </div>
     </div>
   </div>
@@ -503,23 +504,23 @@
     </div>
 
     <div class="flow">
-      <p>The worksheet pack contains ten AI-drafted SQL queries and Excel formulas against Sahara Mart's data. Seven are correct. Three contain real errors of exactly the kind this module named — a missing filter, a fan-out join, a wrong aggregation choice, a sign error, or similar.</p>
+      <p>The worksheet pack contains ten AI-drafted SQL queries and Excel formulas against Sahara Mart's data. Seven are correct. Three contain real errors of exactly the kind this module named â€” a missing filter, a fan-out join, a wrong aggregation choice, a sign error, or similar.</p>
 
       <ol class="numlist">
         <li>Identify all three flawed ones. Don't assume the count is evenly distributed between SQL and Excel.</li>
-        <li>For each, state the business consequence — not just "this is wrong" but what wrong number it would produce and what decision that could mislead.</li>
+        <li>For each, state the business consequence â€” not just "this is wrong" but what wrong number it would produce and what decision that could mislead.</li>
         <li>Write the corrected version of each.</li>
         <li>For one of the seven correct ones, write the three-way reconciliation check you'd still run before trusting it for something that actually mattered.</li>
       </ol>
 
       <div class="aside">
         <span>What this drill is really testing</span>
-        <p>Whether you can catch an error in code you didn't write, under the exact condition that makes it hardest — when the code looks completely reasonable and runs without any error message at all. This is the daily reality of working alongside AI-assisted drafting, and it's precisely the skill the rest of this course has been quietly building toward.</p>
+        <p>Whether you can catch an error in code you didn't write, under the exact condition that makes it hardest â€” when the code looks completely reasonable and runs without any error message at all. This is the daily reality of working alongside AI-assisted drafting, and it's precisely the skill the rest of this course has been quietly building toward.</p>
       </div>
 
       <div class="doit">
         <span>Before module 9</span>
-        <p>Module 9 turns to communicating findings — including how to present a number you've verified this carefully without burying Chidi in the verification process itself.</p>
+        <p>Module 9 turns to communicating findings â€” including how to present a number you've verified this carefully without burying Chidi in the verification process itself.</p>
       </div>
     </div>
   </div>
@@ -528,8 +529,8 @@
 <footer>
   <div class="col">
     <div class="colophon">
-      <span>Module 08 of 10 · How to Be a Top-Notch Data Analyst</span>
-      <span>Draft · September 2026</span>
+      <span>Module 08 of 10 Â· How to Be a Top-Notch Data Analyst</span>
+      <span>Draft Â· September 2026</span>
     </div>
   </div>
 </footer>
@@ -562,7 +563,7 @@
         btn.addEventListener('click', async function () {
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Savingâ€¦';
       if (status) { status.textContent = ''; status.classList.remove('ok'); }
       try {
         const bytes = b64ToBytes(FILE.b64);
@@ -580,5 +581,6 @@
 })();
 </script>
 
+<script src="/auth.js" defer></script>
 </body>
 </html>

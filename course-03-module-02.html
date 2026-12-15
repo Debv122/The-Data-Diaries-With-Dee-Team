@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -302,6 +302,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="emberlern.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
@@ -316,7 +317,7 @@
       <span class="label">Module 02</span>
     </div>
     <h1>Excel that holds up under pressure</h1>
-    <p class="standfirst">Seven lessons, about an hour and ten minutes. You'll take Sahara Mart's branch spreadsheets — the ones that break every time someone inserts a column — and rebuild the habits that stop that from happening.</p>
+    <p class="standfirst">Seven lessons, about an hour and ten minutes. You'll take Sahara Mart's branch spreadsheets â€” the ones that break every time someone inserts a column â€” and rebuild the habits that stop that from happening.</p>
 
     <nav class="toc">
       <a href="#l1"><i>2.1</i><span>Structuring a sheet so formulas don't break when data grows</span><u>11 min</u></a>
@@ -332,7 +333,7 @@
     <div class="dl-callout">
       <div class="dl-text">
         <b>Module 2 practice workbook</b>
-        <span>A real Sahara Mart-style export with every problem this module names already baked in — inconsistent branch names, text dates in three formats, a stray TOTAL row, and a Products tab built to break a lazy VLOOKUP. Build the Table, the lookups, the SUMIFS and the pivot yourself, then check against the worked example tab. One .xlsx, five tabs.</span>
+        <span>A real Sahara Mart-style export with every problem this module names already baked in â€” inconsistent branch names, text dates in three formats, a stray TOTAL row, and a Products tab built to break a lazy VLOOKUP. Build the Table, the lookups, the SUMIFS and the pivot yourself, then check against the worked example tab. One .xlsx, five tabs.</span>
       </div>
       <button class="dl-btn" id="dl-m2" type="button">Save practice workbook (.xlsx)</button>
       <span class="dl-status" id="dl-m2-status"></span>
@@ -349,37 +350,37 @@
     </div>
 
     <div class="flow">
-      <p>Every branch manager at Sahara Mart keeps a version of the same spreadsheet, and every version breaks the same way. Someone inserts a row for a new product halfway down the list, and a SUM formula three rows above quietly stops including it. Nobody notices for two weeks, because the number still looks plausible — it's just wrong.</p>
+      <p>Every branch manager at Sahara Mart keeps a version of the same spreadsheet, and every version breaks the same way. Someone inserts a row for a new product halfway down the list, and a SUM formula three rows above quietly stops including it. Nobody notices for two weeks, because the number still looks plausible â€” it's just wrong.</p>
 
-      <p>This happens because the sheet was built around ranges typed by hand — <span class="mono">=SUM(B2:B47)</span> — rather than around a structure that grows with the data. The fix is not a cleverer formula. It's building the sheet differently from the start.</p>
+      <p>This happens because the sheet was built around ranges typed by hand â€” <span class="mono">=SUM(B2:B47)</span> â€” rather than around a structure that grows with the data. The fix is not a cleverer formula. It's building the sheet differently from the start.</p>
 
       <h3>Tables, not ranges</h3>
 
-      <p>Turn any list of rows into an Excel Table (Insert &gt; Table, or Ctrl+T) before you write a single formula against it. A Table gives the range a name, auto-expands when you add a row anywhere inside it — including the bottom — and every formula referencing it grows automatically. <span class="mono">=SUM(SalesTable[Revenue])</span> will always sum every row of that column, whether the table has 40 rows or 4,000.</p>
+      <p>Turn any list of rows into an Excel Table (Insert &gt; Table, or Ctrl+T) before you write a single formula against it. A Table gives the range a name, auto-expands when you add a row anywhere inside it â€” including the bottom â€” and every formula referencing it grows automatically. <span class="mono">=SUM(SalesTable[Revenue])</span> will always sum every row of that column, whether the table has 40 rows or 4,000.</p>
 
       <div class="ex">
         <div class="ex-h">Before and after, same data</div>
         <table class="kv">
-          <tr><td><b>Before</b></td><td><span class="mono">=SUM(B2:B47)</span> — stops updating the moment a row is added at row 48 or inserted mid-range in a way that lands outside the hard-coded reference.</td></tr>
-          <tr><td><b>After</b></td><td><span class="mono">=SUM(SalesTable[Revenue])</span> — a new row anywhere in the table, including a paste of 200 new rows, is included automatically.</td></tr>
+          <tr><td><b>Before</b></td><td><span class="mono">=SUM(B2:B47)</span> â€” stops updating the moment a row is added at row 48 or inserted mid-range in a way that lands outside the hard-coded reference.</td></tr>
+          <tr><td><b>After</b></td><td><span class="mono">=SUM(SalesTable[Revenue])</span> â€” a new row anywhere in the table, including a paste of 200 new rows, is included automatically.</td></tr>
         </table>
       </div>
 
       <p class="pull">A named Table is not a formatting choice. It is the single change that prevents the most common silent error in branch reporting.</p>
 
-      <h3>One row, one transaction — never a summary row mixed into the data</h3>
+      <h3>One row, one transaction â€” never a summary row mixed into the data</h3>
 
-      <p>The second recurring fault in Sahara Mart's sheets: someone adds a "TOTAL" row at the bottom of the same table that holds the daily transactions. The moment that happens, any SUM or AVERAGE run over the whole table double-counts, because the total row is itself being summed. Keep raw data and summaries on separate sheets, always. The raw data sheet should contain nothing but rows of the same shape, one per transaction or one per day — no headers halfway down, no blank separator rows, no totals mixed in.</p>
+      <p>The second recurring fault in Sahara Mart's sheets: someone adds a "TOTAL" row at the bottom of the same table that holds the daily transactions. The moment that happens, any SUM or AVERAGE run over the whole table double-counts, because the total row is itself being summed. Keep raw data and summaries on separate sheets, always. The raw data sheet should contain nothing but rows of the same shape, one per transaction or one per day â€” no headers halfway down, no blank separator rows, no totals mixed in.</p>
 
       <div class="aside">
         <span>Why this is worth doing on day one, not "eventually"</span>
-        <p>Restructuring a live spreadsheet that five people already use is disruptive. Restructuring it before anyone else has built formulas on top of the old, fragile version costs almost nothing. If you inherit a branch's existing sheet, this is the first thing to fix — before you build anything new on top of it.</p>
+        <p>Restructuring a live spreadsheet that five people already use is disruptive. Restructuring it before anyone else has built formulas on top of the old, fragile version costs almost nothing. If you inherit a branch's existing sheet, this is the first thing to fix â€” before you build anything new on top of it.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Convert any list to a Table (Ctrl+T) before writing formulas against it — ranges grow automatically, hard-coded cell ranges don't.</li>
+          <li>Convert any list to a Table (Ctrl+T) before writing formulas against it â€” ranges grow automatically, hard-coded cell ranges don't.</li>
           <li>Never mix a summary or total row into the same range as the raw data it's summarising.</li>
           <li>Fix the structure before you build on top of it, not after.</li>
         </ul>
@@ -401,7 +402,7 @@
 
       <h3>Why VLOOKUP is the wrong default</h3>
 
-      <p><span class="mono">=VLOOKUP(A2, Products!A:D, 3, FALSE)</span> works — until someone inserts a new column into the Products sheet between columns A and D. The "3" was counting columns from the left edge of the range, and that count is now wrong, silently returning the wrong value rather than an error. This is worse than a formula that breaks loudly, because nobody notices.</p>
+      <p><span class="mono">=VLOOKUP(A2, Products!A:D, 3, FALSE)</span> works â€” until someone inserts a new column into the Products sheet between columns A and D. The "3" was counting columns from the left edge of the range, and that count is now wrong, silently returning the wrong value rather than an error. This is worse than a formula that breaks loudly, because nobody notices.</p>
 
       <div class="ex">
         <div class="ex-h">The fix: XLOOKUP</div>
@@ -415,12 +416,12 @@
 
       <h3>Handling the "not found" case honestly</h3>
 
-      <p>A lookup for a SKU that doesn't exist in the Products sheet — a typo, a discontinued item still showing in old sales data — returns <span class="mono">#N/A</span> by default. Wrapping it in <span class="mono">IFERROR</span> to hide that error is tempting and usually wrong: it silently converts a real data problem into a blank cell that looks like a legitimate zero. Better: <span class="mono">=IFERROR(XLOOKUP(...), "CHECK SKU")</span> — something visible enough that it gets caught in review, not something that disappears into the summary numbers unnoticed.</p>
+      <p>A lookup for a SKU that doesn't exist in the Products sheet â€” a typo, a discontinued item still showing in old sales data â€” returns <span class="mono">#N/A</span> by default. Wrapping it in <span class="mono">IFERROR</span> to hide that error is tempting and usually wrong: it silently converts a real data problem into a blank cell that looks like a legitimate zero. Better: <span class="mono">=IFERROR(XLOOKUP(...), "CHECK SKU")</span> â€” something visible enough that it gets caught in review, not something that disappears into the summary numbers unnoticed.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Use XLOOKUP (or INDEX/MATCH) by default — never VLOOKUP counting columns by position.</li>
+          <li>Use XLOOKUP (or INDEX/MATCH) by default â€” never VLOOKUP counting columns by position.</li>
           <li>Don't silently hide lookup errors with IFERROR-to-blank. Make missing data visible, not invisible.</li>
         </ul>
       </div>
@@ -437,25 +438,25 @@
     </div>
 
     <div class="flow">
-      <p>"What was Lekki branch's revenue from the beverages category last Tuesday" is a question with three conditions stacked on top of each other — branch, category, date. This is exactly what SUMIFS is built for, and it is the formula you will reach for more than any other in this course.</p>
+      <p>"What was Lekki branch's revenue from the beverages category last Tuesday" is a question with three conditions stacked on top of each other â€” branch, category, date. This is exactly what SUMIFS is built for, and it is the formula you will reach for more than any other in this course.</p>
 
       <div class="ex">
         <div class="ex-h">SUMIFS, worked</div>
         <div class="ex-b">
           <p><span class="mono">=SUMIFS(SalesTable[Revenue], SalesTable[Branch], "Lekki", SalesTable[Category], "Beverages", SalesTable[Date], DATE(2026,8,25))</span></p>
-          <p style="color:var(--muted);font-size:.9rem">Read it right to left in groups of three: the column to sum, then pairs of (condition column, condition value) repeated for as many criteria as you need. All conditions must be true for a row to be included — this is an AND, not an OR.</p>
+          <p style="color:var(--muted);font-size:.9rem">Read it right to left in groups of three: the column to sum, then pairs of (condition column, condition value) repeated for as many criteria as you need. All conditions must be true for a row to be included â€” this is an AND, not an OR.</p>
         </div>
       </div>
 
-      <p>COUNTIFS works identically but counts matching rows instead of summing a column — useful for "how many transactions" rather than "how much revenue." AVERAGEIFS does the same for averages. All three share the exact same argument pattern, so learning SUMIFS well teaches you the other two for free.</p>
+      <p>COUNTIFS works identically but counts matching rows instead of summing a column â€” useful for "how many transactions" rather than "how much revenue." AVERAGEIFS does the same for averages. All three share the exact same argument pattern, so learning SUMIFS well teaches you the other two for free.</p>
 
       <h3>The trap: an OR condition dressed up as if it were an AND</h3>
 
-      <p>"Revenue from Lekki or Yaba branches" is not a job for a single SUMIFS with a branch condition — SUMIFS can't express OR inside one condition slot directly. The reliable pattern is to sum two SUMIFS calls: <span class="mono">=SUMIFS(...,"Lekki",...) + SUMIFS(...,"Yaba",...)</span>. New analysts often try to jam both branch names into one condition and get a silent zero or an error, because SUMIFS is quietly expecting a single exact match per criteria pair, not a list.</p>
+      <p>"Revenue from Lekki or Yaba branches" is not a job for a single SUMIFS with a branch condition â€” SUMIFS can't express OR inside one condition slot directly. The reliable pattern is to sum two SUMIFS calls: <span class="mono">=SUMIFS(...,"Lekki",...) + SUMIFS(...,"Yaba",...)</span>. New analysts often try to jam both branch names into one condition and get a silent zero or an error, because SUMIFS is quietly expecting a single exact match per criteria pair, not a list.</p>
 
       <div class="aside">
         <span>Wildcard care</span>
-        <p>SUMIFS supports wildcards — <span class="mono">"Lek*"</span> matches anything starting with "Lek". Useful, but dangerous if a product or branch name genuinely contains an asterisk or question mark, which needs escaping with a tilde. Rare at Sahara Mart, but worth knowing before it silently breaks a total.</p>
+        <p>SUMIFS supports wildcards â€” <span class="mono">"Lek*"</span> matches anything starting with "Lek". Useful, but dangerous if a product or branch name genuinely contains an asterisk or question mark, which needs escaping with a tilde. Rare at Sahara Mart, but worth knowing before it silently breaks a total.</p>
       </div>
 
       <div class="keep">
@@ -478,21 +479,21 @@
     </div>
 
     <div class="flow">
-      <p>The fastest way to build a useless pivot table is to drag every field you have into it "to see what's there." A pivot table should exist because you already have a question — module 1's discipline applies here directly — and its shape follows from that question, not the other way round.</p>
+      <p>The fastest way to build a useless pivot table is to drag every field you have into it "to see what's there." A pivot table should exist because you already have a question â€” module 1's discipline applies here directly â€” and its shape follows from that question, not the other way round.</p>
 
       <h3>Start from the question, not the field list</h3>
 
-      <p>Chidi asks: "which branches are dragging down this month's average basket size?" That question names exactly what belongs where: Branch in Rows, Average of Basket Size in Values, month filtered in the filter area. Nothing else. A pivot with Branch, Category, Day of Week, Payment Method and three value fields all dropped in at once might technically contain the answer somewhere inside it, but it takes Chidi longer to find it than it would take him to ask you directly — which defeats the purpose of building it at all.</p>
+      <p>Chidi asks: "which branches are dragging down this month's average basket size?" That question names exactly what belongs where: Branch in Rows, Average of Basket Size in Values, month filtered in the filter area. Nothing else. A pivot with Branch, Category, Day of Week, Payment Method and three value fields all dropped in at once might technically contain the answer somewhere inside it, but it takes Chidi longer to find it than it would take him to ask you directly â€” which defeats the purpose of building it at all.</p>
 
       <div class="ex">
         <div class="ex-h">Two pivots, same data, one question each</div>
         <table class="kv">
-          <tr><td><b>Everything pivot</b></td><td>Branch × Category × Week in rows, Revenue / Units / Basket Size / Discount all in values. Technically complete, practically unreadable in one glance.</td></tr>
+          <tr><td><b>Everything pivot</b></td><td>Branch Ã— Category Ã— Week in rows, Revenue / Units / Basket Size / Discount all in values. Technically complete, practically unreadable in one glance.</td></tr>
           <tr><td><b>Question pivot</b></td><td>Branch in rows, Average Basket Size in values, this month only. Answers exactly what was asked, readable in three seconds.</td></tr>
         </table>
       </div>
 
-      <p>If a second question comes up, build a second pivot. Pivot tables are cheap to create and nearly free to delete — there's no cost to having several small, sharp ones instead of one sprawling one.</p>
+      <p>If a second question comes up, build a second pivot. Pivot tables are cheap to create and nearly free to delete â€” there's no cost to having several small, sharp ones instead of one sprawling one.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
@@ -514,11 +515,11 @@
     </div>
 
     <div class="flow">
-      <p>Every Monday, each of Sahara Mart's nine branches exports last week's till data as a CSV and emails it in. Every one of those nine CSVs is formatted slightly differently — one branch's till software puts the date as DD/MM/YYYY, another as text, a third leaves trailing spaces on every branch name. Manually cleaning nine files every week is not a sustainable habit; it is a guaranteed future mistake waiting for a busy Monday.</p>
+      <p>Every Monday, each of Sahara Mart's nine branches exports last week's till data as a CSV and emails it in. Every one of those nine CSVs is formatted slightly differently â€” one branch's till software puts the date as DD/MM/YYYY, another as text, a third leaves trailing spaces on every branch name. Manually cleaning nine files every week is not a sustainable habit; it is a guaranteed future mistake waiting for a busy Monday.</p>
 
       <h3>Build the cleaning step once, in Power Query</h3>
 
-      <p>Power Query (Data &gt; Get Data &gt; From File) lets you record a sequence of cleaning steps — trim whitespace, fix the date column's type, rename columns to match your standard, filter out any test transactions — once, against one sample file. Every subsequent week, you point the same query at the new file and click Refresh; every step replays automatically, in order, on the new data.</p>
+      <p>Power Query (Data &gt; Get Data &gt; From File) lets you record a sequence of cleaning steps â€” trim whitespace, fix the date column's type, rename columns to match your standard, filter out any test transactions â€” once, against one sample file. Every subsequent week, you point the same query at the new file and click Refresh; every step replays automatically, in order, on the new data.</p>
 
       <div class="ex">
         <div class="ex-h">A minimal cleaning sequence for a branch export</div>
@@ -526,7 +527,7 @@
           <li>Remove any fully blank rows at the top or bottom of the export.</li>
           <li>Trim whitespace from the Branch and Category text columns.</li>
           <li>Set the Date column's type explicitly, rather than trusting Excel's auto-detect, which behaves differently across the nine branches' export formats.</li>
-          <li>Filter out rows where Transaction Type equals "VOID" or "TEST" — till software leaves these in the export.</li>
+          <li>Filter out rows where Transaction Type equals "VOID" or "TEST" â€” till software leaves these in the export.</li>
           <li>Rename columns to Sahara Mart's standard names, since branch till software labels them inconsistently.</li>
         </ol>
       </div>
@@ -535,14 +536,14 @@
 
       <div class="aside">
         <span>What to do when a branch changes its export format</span>
-        <p>It will happen — a branch upgrades its till system and the CSV columns shift order. The query will error loudly on Refresh rather than silently producing wrong numbers, which is exactly the outcome you want: a loud failure that gets fixed once, not a quiet one that pollutes a month of reports before anyone notices.</p>
+        <p>It will happen â€” a branch upgrades its till system and the CSV columns shift order. The query will error loudly on Refresh rather than silently producing wrong numbers, which is exactly the outcome you want: a loud failure that gets fixed once, not a quiet one that pollutes a month of reports before anyone notices.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Any cleaning step you do more than once by hand belongs in Power Query instead, recorded once and replayed on every refresh.</li>
-          <li>A loud error on Refresh, when a source format changes, is a feature — it stops bad data before it reaches a report.</li>
+          <li>A loud error on Refresh, when a source format changes, is a feature â€” it stops bad data before it reaches a report.</li>
         </ul>
       </div>
     </div>
@@ -558,26 +559,26 @@
     </div>
 
     <div class="flow">
-      <p>A workbook that never shows an error is not necessarily a correct workbook — it might just be one where errors have been hidden rather than fixed. Two habits keep this from happening at Sahara Mart.</p>
+      <p>A workbook that never shows an error is not necessarily a correct workbook â€” it might just be one where errors have been hidden rather than fixed. Two habits keep this from happening at Sahara Mart.</p>
 
       <h3>Data validation stops bad input at the source</h3>
 
-      <p>Any cell a human types into directly — a branch manager entering a manual adjustment, say — should have Data Validation restricting what can go in it: a dropdown list of the nine valid branch names, rather than free text that will inevitably drift into "Lekki", "lekki", and "Lekki Branch" as three different values that don't group together in any pivot table.</p>
+      <p>Any cell a human types into directly â€” a branch manager entering a manual adjustment, say â€” should have Data Validation restricting what can go in it: a dropdown list of the nine valid branch names, rather than free text that will inevitably drift into "Lekki", "lekki", and "Lekki Branch" as three different values that don't group together in any pivot table.</p>
 
       <h3>An audit trail: who changed what, and why</h3>
 
-      <p>When a number is adjusted manually — a correction for a till error, say — that adjustment should be visible, not buried inside the original figure. Keep a separate "Adjustments" column or sheet: original value, adjusted value, who made the change, and one line of reasoning. Six months later, when someone asks why April's Yaba figure looks unusual, the answer is one lookup away instead of a mystery.</p>
+      <p>When a number is adjusted manually â€” a correction for a till error, say â€” that adjustment should be visible, not buried inside the original figure. Keep a separate "Adjustments" column or sheet: original value, adjusted value, who made the change, and one line of reasoning. Six months later, when someone asks why April's Yaba figure looks unusual, the answer is one lookup away instead of a mystery.</p>
 
       <div class="aside">
         <span>The habit this replaces</span>
-        <p>The failure mode this prevents is a branch manager quietly overtyping a wrong number directly in the raw data sheet to "fix" it, with no record that a change was made at all. It might even be the right fix — but nobody downstream can ever verify that, and the original wrong number is now unrecoverable.</p>
+        <p>The failure mode this prevents is a branch manager quietly overtyping a wrong number directly in the raw data sheet to "fix" it, with no record that a change was made at all. It might even be the right fix â€” but nobody downstream can ever verify that, and the original wrong number is now unrecoverable.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Restrict free-text entry with dropdown validation wherever the valid values are a known, fixed list.</li>
-          <li>Never overtype a raw figure to correct it — log the correction separately, with who and why.</li>
+          <li>Never overtype a raw figure to correct it â€” log the correction separately, with who and why.</li>
         </ul>
       </div>
     </div>
@@ -593,7 +594,7 @@
     </div>
 
     <div class="flow">
-      <p>A workbook only you can operate is a workbook that breaks the moment you're on leave. Chidi needs to be able to open any report you build, understand roughly how it works, and refresh it himself in a pinch — even though he didn't write a single formula in it.</p>
+      <p>A workbook only you can operate is a workbook that breaks the moment you're on leave. Chidi needs to be able to open any report you build, understand roughly how it works, and refresh it himself in a pinch â€” even though he didn't write a single formula in it.</p>
 
       <h3>A minimal handover standard</h3>
 
@@ -603,7 +604,7 @@
         <li><strong>Name the sheets for what they contain, not for how you built them.</strong> "Branch Summary" is useful to a stranger; "Sheet3 (working)" is not.</li>
       </ul>
 
-      <p>None of this is about making the workbook prettier. It's about making sure the analysis survives contact with someone other than you — including future-you, six months from now, who will have forgotten exactly why a formula was built the way it was.</p>
+      <p>None of this is about making the workbook prettier. It's about making sure the analysis survives contact with someone other than you â€” including future-you, six months from now, who will have forgotten exactly why a formula was built the way it was.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
@@ -615,7 +616,7 @@
 
       <div class="doit">
         <span>Before the drill</span>
-        <p>Have Excel or Google Sheets open and ready — the drill below is a real, hands-on file, not a written exercise.</p>
+        <p>Have Excel or Google Sheets open and ready â€” the drill below is a real, hands-on file, not a written exercise.</p>
       </div>
     </div>
   </div>
@@ -629,12 +630,12 @@
     </div>
 
     <div class="flow">
-      <p>You're handed a raw 12,000-row export covering all nine branches over six weeks — the kind of file this module has been describing the whole way through. Branch names are inconsistently cased ("Lekki", "LEKKI", "Lekki Branch"), dates arrive as text in two different formats depending on which branch's till exported them, and there are a handful of VOID transactions still sitting in the data.</p>
+      <p>You're handed a raw 12,000-row export covering all nine branches over six weeks â€” the kind of file this module has been describing the whole way through. Branch names are inconsistently cased ("Lekki", "LEKKI", "Lekki Branch"), dates arrive as text in two different formats depending on which branch's till exported them, and there are a handful of VOID transactions still sitting in the data.</p>
 
       <h3>Deliver a workbook containing</h3>
 
       <ol class="numlist">
-        <li><strong>A cleaned data table.</strong> Branch names standardised to the official nine, dates converted to a real date type, VOID rows removed — built as a Power Query so it can be refreshed against next week's export without redoing this by hand.</li>
+        <li><strong>A cleaned data table.</strong> Branch names standardised to the official nine, dates converted to a real date type, VOID rows removed â€” built as a Power Query so it can be refreshed against next week's export without redoing this by hand.</li>
         <li><strong>A weekly summary pivot.</strong> Revenue by branch by week, built from a question ("how is each branch trending week over week"), not a dump of every field.</li>
         <li><strong>A lookup-based product detail.</strong> Every transaction row showing the product's category, pulled in with XLOOKUP against the Products sheet, in a way that would survive someone inserting a column into Products.</li>
         <li><strong>A README tab.</strong> What the workbook does, and what to do if a branch name doesn't match the official nine after refresh.</li>
@@ -643,7 +644,7 @@
       <h3>How it's marked</h3>
 
       <ul class="list">
-        <li><strong>Does the cleaning step live in Power Query, or was it done by hand once?</strong> A hand-cleaned file fails this drill even if the numbers are currently correct — it won't survive next week's file.</li>
+        <li><strong>Does the cleaning step live in Power Query, or was it done by hand once?</strong> A hand-cleaned file fails this drill even if the numbers are currently correct â€” it won't survive next week's file.</li>
         <li><strong>Do the lookups use XLOOKUP or INDEX/MATCH, not VLOOKUP counting columns by position?</strong></li>
         <li><strong>Is the underlying data an Excel Table, not a hard-coded range?</strong></li>
         <li><strong>Does the pivot answer a specific question cleanly, rather than including every available field?</strong></li>
@@ -652,12 +653,12 @@
 
       <div class="aside">
         <span>What this drill is really testing</span>
-        <p>Not whether you know the individual functions — SUMIFS and XLOOKUP are both one search away for anyone. It's testing whether the habits from this module (Tables not ranges, cleaning steps recorded not repeated, lookups that survive change, a stranger-readable handover) show up together, under time pressure, on a genuinely messy file — because that combination is what actually gets asked for at Sahara Mart every single week.</p>
+        <p>Not whether you know the individual functions â€” SUMIFS and XLOOKUP are both one search away for anyone. It's testing whether the habits from this module (Tables not ranges, cleaning steps recorded not repeated, lookups that survive change, a stranger-readable handover) show up together, under time pressure, on a genuinely messy file â€” because that combination is what actually gets asked for at Sahara Mart every single week.</p>
       </div>
 
       <div class="doit">
         <span>Before module 3</span>
-        <p>Keep this cleaned workbook — module 3 loads the same underlying sales data into a SQL database, and you'll compare what a spreadsheet does well against what a database does better once the row count keeps growing.</p>
+        <p>Keep this cleaned workbook â€” module 3 loads the same underlying sales data into a SQL database, and you'll compare what a spreadsheet does well against what a database does better once the row count keeps growing.</p>
       </div>
     </div>
   </div>
@@ -666,8 +667,8 @@
 <footer>
   <div class="col">
     <div class="colophon">
-      <span>Module 02 of 10 · How to Be a Top-Notch Data Analyst</span>
-      <span>Draft · September 2026</span>
+      <span>Module 02 of 10 Â· How to Be a Top-Notch Data Analyst</span>
+      <span>Draft Â· September 2026</span>
     </div>
   </div>
 </footer>
@@ -700,7 +701,7 @@
         btn.addEventListener('click', async function () {
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Savingâ€¦';
       if (status) { status.textContent = ''; status.classList.remove('ok'); }
       try {
         const bytes = b64ToBytes(FILE.b64);
@@ -718,5 +719,6 @@
 })();
 </script>
 
+<script src="/auth.js" defer></script>
 </body>
 </html>

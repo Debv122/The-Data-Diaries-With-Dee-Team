@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -302,6 +302,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <div style="background:#12100E;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 24px;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em"><a href="emberlern.html" style="color:#E8734A;text-decoration:none">&larr; Emberlern</a><span style="color:rgba(255,255,255,.25);margin:0 10px">/</span><a href="index.html" style="color:rgba(255,255,255,.55);text-decoration:none">The Data Diaries With Dee</a></div>
@@ -316,7 +317,7 @@
       <span class="label">Module 03</span>
     </div>
     <h1>SQL for answering questions</h1>
-    <p class="standfirst">Eight lessons, about an hour and a half. You'll query Sahara Mart's real transaction database — nine branches, eight weeks, over 7,000 transactions — and learn to trust what you get back from it.</p>
+    <p class="standfirst">Eight lessons, about an hour and a half. You'll query Sahara Mart's real transaction database â€” nine branches, eight weeks, over 7,000 transactions â€” and learn to trust what you get back from it.</p>
 
     <nav class="toc">
       <a href="#l1"><i>3.1</i><span>Reading a schema before writing a single line</span><u>10 min</u></a>
@@ -333,7 +334,7 @@
     <div class="dl-callout">
       <div class="dl-text">
         <b>The Sahara Mart database</b>
-        <span>A real SQLite file — branches, products, transactions and promotions — built with the exact join trap and performance issues this module describes already inside it. Every lesson's queries run against this file directly. One .db, four tables, 7,395 transactions.</span>
+        <span>A real SQLite file â€” branches, products, transactions and promotions â€” built with the exact join trap and performance issues this module describes already inside it. Every lesson's queries run against this file directly. One .db, four tables, 7,395 transactions.</span>
       </div>
       <button class="dl-btn" id="dl-m3" type="button">Save database (.db)</button>
       <span class="dl-status" id="dl-m3-status"></span>
@@ -350,25 +351,25 @@
     </div>
 
     <div class="flow">
-      <p>Open the Sahara Mart database and you'll find four tables: <span class="mono">branches</span>, <span class="mono">products</span>, <span class="mono">transactions</span>, and <span class="mono">promotions</span>. Before you write a single query against them, spend five minutes understanding what each row actually represents — this is the SQL equivalent of module 1's discipline: know the question, and here, know the data, before you touch the tool.</p>
+      <p>Open the Sahara Mart database and you'll find four tables: <span class="mono">branches</span>, <span class="mono">products</span>, <span class="mono">transactions</span>, and <span class="mono">promotions</span>. Before you write a single query against them, spend five minutes understanding what each row actually represents â€” this is the SQL equivalent of module 1's discipline: know the question, and here, know the data, before you touch the tool.</p>
 
       <div class="ex">
         <div class="ex-h">The schema, read properly</div>
         <table class="kv">
-          <tr><td><b>branches</b></td><td>One row per branch — 9 rows total. branch_id is the key everything else joins against.</td></tr>
-          <tr><td><b>products</b></td><td>One row per SKU — 25 rows. sku is the key. Note: unit_price lives here, not in transactions.</td></tr>
-          <tr><td><b>transactions</b></td><td>One row per sale — 7,395 rows. This is the grain that matters: one row is one transaction, not one day, not one branch-day.</td></tr>
-          <tr><td><b>promotions</b></td><td>One row per promotion period — 5 rows, and critically, some SKUs have more than one promotion row with overlapping dates.</td></tr>
+          <tr><td><b>branches</b></td><td>One row per branch â€” 9 rows total. branch_id is the key everything else joins against.</td></tr>
+          <tr><td><b>products</b></td><td>One row per SKU â€” 25 rows. sku is the key. Note: unit_price lives here, not in transactions.</td></tr>
+          <tr><td><b>transactions</b></td><td>One row per sale â€” 7,395 rows. This is the grain that matters: one row is one transaction, not one day, not one branch-day.</td></tr>
+          <tr><td><b>promotions</b></td><td>One row per promotion period â€” 5 rows, and critically, some SKUs have more than one promotion row with overlapping dates.</td></tr>
         </table>
       </div>
 
       <p class="pull">The single most important question about any table is: what does one row actually mean? Get that wrong and every aggregate you build on top of it is wrong too.</p>
 
-      <p>That last row in the table above is not incidental — it is the whole reason lesson 3.3 exists. Two promotion rows can genuinely both apply to the same SKU on overlapping dates in this database, on purpose, because that happens in Sahara Mart's real promotions calendar when Head Office and a regional manager both schedule a discount without checking each other's calendar first.</p>
+      <p>That last row in the table above is not incidental â€” it is the whole reason lesson 3.3 exists. Two promotion rows can genuinely both apply to the same SKU on overlapping dates in this database, on purpose, because that happens in Sahara Mart's real promotions calendar when Head Office and a regional manager both schedule a discount without checking each other's calendar first.</p>
 
       <div class="aside">
         <span>A five-minute habit that saves an hour</span>
-        <p>Before querying an unfamiliar table, run <span class="mono">SELECT * FROM transactions LIMIT 5;</span> and just look. Then run <span class="mono">SELECT COUNT(*) FROM transactions;</span> and <span class="mono">SELECT COUNT(DISTINCT transaction_id) FROM transactions;</span> — if those two numbers differ, you already know something about duplicates before you've written a real query.</p>
+        <p>Before querying an unfamiliar table, run <span class="mono">SELECT * FROM transactions LIMIT 5;</span> and just look. Then run <span class="mono">SELECT COUNT(*) FROM transactions;</span> and <span class="mono">SELECT COUNT(DISTINCT transaction_id) FROM transactions;</span> â€” if those two numbers differ, you already know something about duplicates before you've written a real query.</p>
       </div>
 
       <div class="keep">
@@ -391,27 +392,27 @@
     </div>
 
     <div class="flow">
-      <p>The basic shape you'll write more than any other: <span class="mono">SELECT columns FROM table WHERE condition ORDER BY column;</span>. Straightforward — the part worth real attention is "filtering honestly," because WHERE clauses are where wrong numbers most often sneak in quietly.</p>
+      <p>The basic shape you'll write more than any other: <span class="mono">SELECT columns FROM table WHERE condition ORDER BY column;</span>. Straightforward â€” the part worth real attention is "filtering honestly," because WHERE clauses are where wrong numbers most often sneak in quietly.</p>
 
       <div class="ex">
         <div class="ex-h">A filter that looks right and isn't</div>
         <div class="ex-b">
           <p><span class="mono">SELECT * FROM transactions WHERE transaction_type = 'SALE';</span></p>
-          <p style="color:var(--muted);font-size:.9rem">Correct — this excludes VOID rows, which is almost always what you want for a revenue total. The trap is forgetting this filter exists at all, three queries later, once you've copy-pasted a WHERE clause from an earlier query that filtered on something else and dropped this condition without noticing.</p>
+          <p style="color:var(--muted);font-size:.9rem">Correct â€” this excludes VOID rows, which is almost always what you want for a revenue total. The trap is forgetting this filter exists at all, three queries later, once you've copy-pasted a WHERE clause from an earlier query that filtered on something else and dropped this condition without noticing.</p>
         </div>
       </div>
 
-      <p>Date filtering deserves its own care. <span class="mono">WHERE txn_date = '2026-07-13'</span> matches one exact day; <span class="mono">WHERE txn_date &gt;= '2026-07-06' AND txn_date &lt; '2026-07-13'</span> matches a week — note the strict less-than on the end date, which avoids the classic off-by-one error of accidentally including the first day of the following week.</p>
+      <p>Date filtering deserves its own care. <span class="mono">WHERE txn_date = '2026-07-13'</span> matches one exact day; <span class="mono">WHERE txn_date &gt;= '2026-07-06' AND txn_date &lt; '2026-07-13'</span> matches a week â€” note the strict less-than on the end date, which avoids the classic off-by-one error of accidentally including the first day of the following week.</p>
 
       <div class="aside">
         <span>Filtering honestly, not just filtering</span>
-        <p>"Honestly" here means the filter matches what you'd tell Chidi you filtered, in plain language. A query that silently excludes VOID transactions is filtering correctly but reporting nothing about it — say so in whatever you hand back, even in one clause: "excluding voided transactions."</p>
+        <p>"Honestly" here means the filter matches what you'd tell Chidi you filtered, in plain language. A query that silently excludes VOID transactions is filtering correctly but reporting nothing about it â€” say so in whatever you hand back, even in one clause: "excluding voided transactions."</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Every revenue query needs an explicit transaction_type filter — decide on purpose, don't default silently.</li>
+          <li>Every revenue query needs an explicit transaction_type filter â€” decide on purpose, don't default silently.</li>
           <li>Date ranges: use &gt;= start AND &lt; end (exclusive end), not &lt;= end, to avoid off-by-one boundary errors.</li>
         </ul>
       </div>
@@ -434,25 +435,25 @@
         <div class="ex-h">The fan-out trap, live</div>
         <div class="ex-b">
           <p><span class="mono">SELECT SUM(t.revenue) FROM transactions t JOIN promotions p ON t.sku = p.sku WHERE t.sku = 'SKM001';</span></p>
-          <p style="color:var(--muted);font-size:.9rem">SKM001 has <em>two</em> promotion rows with overlapping dates. Every transaction row for SKM001 now matches both promotion rows, so it appears twice in the joined result — and SUM(t.revenue) is now roughly double the true figure. The query runs without error. Nothing warns you. The number is simply wrong.</p>
+          <p style="color:var(--muted);font-size:.9rem">SKM001 has <em>two</em> promotion rows with overlapping dates. Every transaction row for SKM001 now matches both promotion rows, so it appears twice in the joined result â€” and SUM(t.revenue) is now roughly double the true figure. The query runs without error. Nothing warns you. The number is simply wrong.</p>
         </div>
       </div>
 
-      <p class="pull">A JOIN that matches more than one row on the other side silently multiplies every value from this side. SQL will never warn you — it will just hand back a bigger, wrong number with total confidence.</p>
+      <p class="pull">A JOIN that matches more than one row on the other side silently multiplies every value from this side. SQL will never warn you â€” it will just hand back a bigger, wrong number with total confidence.</p>
 
       <h3>The fix: join with the condition that actually makes it one-to-one</h3>
 
-      <p>If the real intent is "was this transaction covered by a promotion active on that date," the join needs the date range in its ON clause, not just the SKU: <span class="mono">JOIN promotions p ON t.sku = p.sku AND t.txn_date &gt;= p.start_date AND t.txn_date &lt; p.end_date</span>. This still isn't fully safe against the two overlapping July promotions — a transaction on 22 July for SKM001 genuinely falls inside both — which means the real answer to "which discount applied" may require a business rule (e.g. "the higher discount always wins") that no query alone can supply. That is exactly the kind of judgement call worth surfacing to Chidi rather than silently picking one.</p>
+      <p>If the real intent is "was this transaction covered by a promotion active on that date," the join needs the date range in its ON clause, not just the SKU: <span class="mono">JOIN promotions p ON t.sku = p.sku AND t.txn_date &gt;= p.start_date AND t.txn_date &lt; p.end_date</span>. This still isn't fully safe against the two overlapping July promotions â€” a transaction on 22 July for SKM001 genuinely falls inside both â€” which means the real answer to "which discount applied" may require a business rule (e.g. "the higher discount always wins") that no query alone can supply. That is exactly the kind of judgement call worth surfacing to Chidi rather than silently picking one.</p>
 
       <div class="aside">
         <span>The general habit, not just this table</span>
-        <p>After any JOIN, compare <span class="mono">COUNT(*)</span> before and after. If the row count grew, some row on the joined-in side matched more than once — investigate before trusting anything summed downstream of it. This single check catches the majority of wrong-join errors before they reach a report.</p>
+        <p>After any JOIN, compare <span class="mono">COUNT(*)</span> before and after. If the row count grew, some row on the joined-in side matched more than once â€” investigate before trusting anything summed downstream of it. This single check catches the majority of wrong-join errors before they reach a report.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>A JOIN that matches multiple rows on either side silently multiplies every aggregate built on top of it — with no error, no warning.</li>
+          <li>A JOIN that matches multiple rows on either side silently multiplies every aggregate built on top of it â€” with no error, no warning.</li>
           <li>Check row counts before and after any JOIN. A jump means fan-out, and every downstream SUM is now suspect.</li>
           <li>When two legitimate rows genuinely both apply (like overlapping promotions), that's a business rule to surface, not a bug to silently resolve.</li>
         </ul>
@@ -474,20 +475,20 @@
 
       <h3>The trap: forgetting the filter that should apply before grouping</h3>
 
-      <p>Group VOID transactions in along with SALE and every branch's total is inflated — and because branches with more VOID activity are inflated by different amounts, the relative ranking between branches can shift too, not just the absolute numbers. This passes a casual glance every time, because nine plausible-looking numbers in a plausible order is exactly what a reviewer expects to see.</p>
+      <p>Group VOID transactions in along with SALE and every branch's total is inflated â€” and because branches with more VOID activity are inflated by different amounts, the relative ranking between branches can shift too, not just the absolute numbers. This passes a casual glance every time, because nine plausible-looking numbers in a plausible order is exactly what a reviewer expects to see.</p>
 
       <div class="ex">
-        <div class="ex-h">HAVING versus WHERE — a distinction that matters</div>
+        <div class="ex-h">HAVING versus WHERE â€” a distinction that matters</div>
         <div class="ex-b">
           <p><span class="mono">SELECT sku, SUM(qty) FROM transactions WHERE transaction_type='SALE' GROUP BY sku HAVING SUM(qty) &gt; 500;</span></p>
-          <p style="color:var(--muted);font-size:.9rem">WHERE filters rows before grouping (here, excluding VOIDs). HAVING filters groups after aggregation (here, keeping only high-volume SKUs). Swap them — putting the qty condition in WHERE — and it fails, because WHERE can't reference an aggregate that doesn't exist yet at that stage of the query.</p>
+          <p style="color:var(--muted);font-size:.9rem">WHERE filters rows before grouping (here, excluding VOIDs). HAVING filters groups after aggregation (here, keeping only high-volume SKUs). Swap them â€” putting the qty condition in WHERE â€” and it fails, because WHERE can't reference an aggregate that doesn't exist yet at that stage of the query.</p>
         </div>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Apply row-level filters (like excluding VOIDs) before grouping — always check WHERE is doing that job, not being skipped.</li>
+          <li>Apply row-level filters (like excluding VOIDs) before grouping â€” always check WHERE is doing that job, not being skipped.</li>
           <li>WHERE filters rows before aggregation; HAVING filters the aggregated groups afterward. They are not interchangeable.</li>
         </ul>
       </div>
@@ -504,13 +505,13 @@
     </div>
 
     <div class="flow">
-      <p>Chidi's actual question is rarely "what's the total" — it's usually "how does this compare," which needs a value from a different row visible alongside the current one. That's what window functions are for, and they solve it without collapsing the detail the way GROUP BY does.</p>
+      <p>Chidi's actual question is rarely "what's the total" â€” it's usually "how does this compare," which needs a value from a different row visible alongside the current one. That's what window functions are for, and they solve it without collapsing the detail the way GROUP BY does.</p>
 
       <div class="ex">
         <div class="ex-h">Ranking branches by weekly revenue</div>
         <div class="ex-b">
           <p><span class="mono">SELECT branch_id, week, revenue, RANK() OVER (PARTITION BY week ORDER BY revenue DESC) AS branch_rank FROM weekly_branch_revenue;</span></p>
-          <p style="color:var(--muted);font-size:.9rem">PARTITION BY resets the ranking for each week separately — without it, you'd get one ranking across every branch-week combination mixed together, which answers a different, less useful question.</p>
+          <p style="color:var(--muted);font-size:.9rem">PARTITION BY resets the ranking for each week separately â€” without it, you'd get one ranking across every branch-week combination mixed together, which answers a different, less useful question.</p>
         </div>
       </div>
 
@@ -518,7 +519,7 @@
         <div class="ex-h">A running total, without collapsing the daily rows</div>
         <div class="ex-b">
           <p><span class="mono">SELECT txn_date, daily_revenue, SUM(daily_revenue) OVER (ORDER BY txn_date) AS running_total FROM daily_revenue;</span></p>
-          <p style="color:var(--muted);font-size:.9rem">Each row still shows its own day's number, with the cumulative total riding alongside it — impossible to get from a plain GROUP BY, which would only give you the final total, discarding every day along the way.</p>
+          <p style="color:var(--muted);font-size:.9rem">Each row still shows its own day's number, with the cumulative total riding alongside it â€” impossible to get from a plain GROUP BY, which would only give you the final total, discarding every day along the way.</p>
         </div>
       </div>
 
@@ -527,8 +528,8 @@
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Window functions add a calculated column without collapsing rows — use them whenever the answer needs "compared to what," not just "what."</li>
-          <li>PARTITION BY resets the calculation within each group — always check whether you need it before trusting a rank or running total.</li>
+          <li>Window functions add a calculated column without collapsing rows â€” use them whenever the answer needs "compared to what," not just "what."</li>
+          <li>PARTITION BY resets the calculation within each group â€” always check whether you need it before trusting a rank or running total.</li>
         </ul>
       </div>
     </div>
@@ -544,23 +545,23 @@
     </div>
 
     <div class="flow">
-      <p>A Common Table Expression — the <span class="mono">WITH</span> clause — names an intermediate result and lets you build a complex query as a sequence of readable steps instead of one deeply nested block. This matters more for the human reading it later than for the database running it.</p>
+      <p>A Common Table Expression â€” the <span class="mono">WITH</span> clause â€” names an intermediate result and lets you build a complex query as a sequence of readable steps instead of one deeply nested block. This matters more for the human reading it later than for the database running it.</p>
 
       <div class="ex">
         <div class="ex-h">Same query, nested versus named steps</div>
         <table class="kv">
           <tr><td><b>Nested</b></td><td>A subquery inside a subquery inside a WHERE clause, requiring the reader to work from the innermost parentheses outward to understand what's happening.</td></tr>
-          <tr><td><b>With CTEs</b></td><td><span class="mono">WITH clean_sales AS (...), branch_totals AS (SELECT branch_id, SUM(revenue) FROM clean_sales GROUP BY branch_id) SELECT * FROM branch_totals ORDER BY 2 DESC;</span> — each named step reads top to bottom, in the order a person would naturally explain it out loud.</td></tr>
+          <tr><td><b>With CTEs</b></td><td><span class="mono">WITH clean_sales AS (...), branch_totals AS (SELECT branch_id, SUM(revenue) FROM clean_sales GROUP BY branch_id) SELECT * FROM branch_totals ORDER BY 2 DESC;</span> â€” each named step reads top to bottom, in the order a person would naturally explain it out loud.</td></tr>
         </table>
       </div>
 
-      <p>The rule of thumb: if you'd need to explain a query out loud to Chidi, and that explanation has more than one "and then," write it as a CTE with one named step per "and then." Six months from now, you — or whoever inherits this query — will read the CTE names first and understand the shape of the query before reading a single line of logic.</p>
+      <p>The rule of thumb: if you'd need to explain a query out loud to Chidi, and that explanation has more than one "and then," write it as a CTE with one named step per "and then." Six months from now, you â€” or whoever inherits this query â€” will read the CTE names first and understand the shape of the query before reading a single line of logic.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
           <li>Use CTEs to turn a query with multiple logical steps into a sequence of named, readable stages.</li>
-          <li>Name each CTE for what it produces, not how it's built — future-you reads the names first.</li>
+          <li>Name each CTE for what it produces, not how it's built â€” future-you reads the names first.</li>
         </ul>
       </div>
     </div>
@@ -576,7 +577,7 @@
     </div>
 
     <div class="flow">
-      <p>Sahara Mart's transactions table has thousands of rows now, and will have millions once every branch's till is properly connected. A query that runs fine today can quietly become the query that locks up the reporting database for everyone else once the row count grows — and the fixes are mostly simple, once you know to look for them.</p>
+      <p>Sahara Mart's transactions table has thousands of rows now, and will have millions once every branch's till is properly connected. A query that runs fine today can quietly become the query that locks up the reporting database for everyone else once the row count grows â€” and the fixes are mostly simple, once you know to look for them.</p>
 
       <h3>The two habits that matter most at this scale</h3>
 
@@ -587,13 +588,13 @@
 
       <div class="aside">
         <span>The habit that saves an argument with IT</span>
-        <p>If a query is going to scan the whole transactions table, run it against a date-filtered sample first, confirm the logic is right, then widen it — rather than testing a brand-new complex query directly against the full history during business hours.</p>
+        <p>If a query is going to scan the whole transactions table, run it against a date-filtered sample first, confirm the logic is right, then widen it â€” rather than testing a brand-new complex query directly against the full history during business hours.</p>
       </div>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Filter early — before a JOIN, not after — so the database does less work matching rows it will discard anyway.</li>
+          <li>Filter early â€” before a JOIN, not after â€” so the database does less work matching rows it will discard anyway.</li>
           <li>Select only the columns you need. SELECT * is a habit that gets expensive as tables grow.</li>
         </ul>
       </div>
@@ -615,23 +616,23 @@
       <div class="ex">
         <div class="ex-h">Narrating a real ask: "which branch has the best beverages sales this month?"</div>
         <div class="ex-b">
-          <p style="color:var(--muted)">"First I need this month's date range, and I need to exclude VOIDs — that's my WHERE clause. Then I need Category, which isn't in transactions, so that's a JOIN to products on sku. Then I group by branch and sum revenue, filtered to Beverages only. Let me check the row count before and after the join first, in case beverages products fan out unexpectedly against anything." — then actually run that check before trusting the final number.</p>
+          <p style="color:var(--muted)">"First I need this month's date range, and I need to exclude VOIDs â€” that's my WHERE clause. Then I need Category, which isn't in transactions, so that's a JOIN to products on sku. Then I group by branch and sum revenue, filtered to Beverages only. Let me check the row count before and after the join first, in case beverages products fan out unexpectedly against anything." â€” then actually run that check before trusting the final number.</p>
         </div>
       </div>
 
-      <p>Notice that the narration is doing real work, not just filling silence — it surfaces the WHERE clause decision, the JOIN, and the fan-out check as things to verify, in the order a careful analyst would actually think through them. An interviewer, or Chidi, hears every judgement call being made rather than getting a query dropped on them with no visibility into whether the traps from this whole module were considered.</p>
+      <p>Notice that the narration is doing real work, not just filling silence â€” it surfaces the WHERE clause decision, the JOIN, and the fan-out check as things to verify, in the order a careful analyst would actually think through them. An interviewer, or Chidi, hears every judgement call being made rather than getting a query dropped on them with no visibility into whether the traps from this whole module were considered.</p>
 
       <div class="keep">
         <div class="k-h">Keep this</div>
         <ul>
-          <li>Narrate the decisions, not just the syntax — which filter, which join, what could go wrong, and how you'd check.</li>
+          <li>Narrate the decisions, not just the syntax â€” which filter, which join, what could go wrong, and how you'd check.</li>
           <li>State your query's assumptions out loud before running it, so a wrong assumption gets caught by a listener, not discovered downstream.</li>
         </ul>
       </div>
 
       <div class="doit">
         <span>Before the drill</span>
-        <p>Have the Sahara Mart database open in a SQL tool that can read a SQLite file — DB Browser for SQLite, DBeaver, or any tool that opens .db files directly.</p>
+        <p>Have the Sahara Mart database open in a SQL tool that can read a SQLite file â€” DB Browser for SQLite, DBeaver, or any tool that opens .db files directly.</p>
       </div>
     </div>
   </div>
@@ -645,27 +646,27 @@
     </div>
 
     <div class="flow">
-      <p>Eight questions Chidi has genuinely asked. For each, write the query, run it against the Sahara Mart database, and write one line explaining exactly what it counts — including any filter decisions you made.</p>
+      <p>Eight questions Chidi has genuinely asked. For each, write the query, run it against the Sahara Mart database, and write one line explaining exactly what it counts â€” including any filter decisions you made.</p>
 
       <ol class="numlist">
-        <li>Total revenue across all branches for the week of 20–26 July, excluding voided transactions.</li>
+        <li>Total revenue across all branches for the week of 20â€“26 July, excluding voided transactions.</li>
         <li>The three branches with the highest revenue in August, ranked.</li>
         <li>For SKM001, was total July revenue overstated by the promotions fan-out trap from lesson 3.3? Show both the wrong number and the corrected one.</li>
         <li>A running daily total of revenue for the Lekki branch across the full eight weeks.</li>
         <li>Which product category has the highest average transaction value, excluding VOIDs?</li>
         <li>Week-over-week revenue change for each branch, as a percentage, using a window function.</li>
         <li>A single CTE-based query that names each logical step: clean the data, join to products, aggregate by category.</li>
-        <li>The one query in this set most likely to slow down once the transactions table has ten million rows — and the one change you'd make to it first.</li>
+        <li>The one query in this set most likely to slow down once the transactions table has ten million rows â€” and the one change you'd make to it first.</li>
       </ol>
 
       <div class="aside">
         <span>What this drill is really testing</span>
-        <p>Whether the habits from all eight lessons show up together on real, slightly messy data — filtering honestly, catching a fan-out join before it corrupts a total, choosing GROUP BY versus a window function correctly, and writing something the next analyst could actually read. Every one of these questions has a plausible-looking wrong answer that a rushed query would happily return.</p>
+        <p>Whether the habits from all eight lessons show up together on real, slightly messy data â€” filtering honestly, catching a fan-out join before it corrupts a total, choosing GROUP BY versus a window function correctly, and writing something the next analyst could actually read. Every one of these questions has a plausible-looking wrong answer that a rushed query would happily return.</p>
       </div>
 
       <div class="doit">
         <span>Before module 4</span>
-        <p>Keep your query file — module 4 turns to data cleaning and judgement calls on messier, less structured data than this clean database, and several of the same instincts (know what a row means, check before you trust) carry straight over.</p>
+        <p>Keep your query file â€” module 4 turns to data cleaning and judgement calls on messier, less structured data than this clean database, and several of the same instincts (know what a row means, check before you trust) carry straight over.</p>
       </div>
     </div>
   </div>
@@ -674,8 +675,8 @@
 <footer>
   <div class="col">
     <div class="colophon">
-      <span>Module 03 of 10 · How to Be a Top-Notch Data Analyst</span>
-      <span>Draft · September 2026</span>
+      <span>Module 03 of 10 Â· How to Be a Top-Notch Data Analyst</span>
+      <span>Draft Â· September 2026</span>
     </div>
   </div>
 </footer>
@@ -708,7 +709,7 @@
         btn.addEventListener('click', async function () {
       btn.disabled = true;
       const original = btn.textContent;
-      btn.textContent = 'Saving…';
+      btn.textContent = 'Savingâ€¦';
       if (status) { status.textContent = ''; status.classList.remove('ok'); }
       try {
         const bytes = b64ToBytes(FILE.b64);
@@ -726,5 +727,6 @@
 })();
 </script>
 
+<script src="/auth.js" defer></script>
 </body>
 </html>

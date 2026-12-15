@@ -1,0 +1,40 @@
+/* DataDiarieswithDee — Consistent Brand Palette Overrides for Internal Course Pages
+   Pins legacy Emberlern course pages to the DataDiarieswithDee electric-blue & crisp-white brand theme. */
+
+:root,
+:root:not([data-theme="light"]) {
+  --paper: #f5f7ff;
+  --sunk: #eaf0ff;
+  --ember: #1b23e6;
+  --ember-wash: rgba(27, 35, 230, 0.09);
+  --ember-edge: rgba(27, 35, 230, 0.28);
+  --dusk: #2563eb;
+  --dusk-wash: rgba(37, 99, 235, 0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root:not([data-theme="light"]) {
+    --paper: #f5f7ff;
+    --surface: #ffffff;
+    --sunk: #eaf0ff;
+    --ink: #071033;
+    --body: #334155;
+    --muted: #5a6685;
+    --faint: #8492b4;
+    --ember: #1b23e6;
+    --ember-wash: rgba(27, 35, 230, 0.09);
+    --ember-edge: rgba(27, 35, 230, 0.28);
+    --dusk: #2563eb;
+    --dusk-wash: rgba(37, 99, 235, 0.10);
+    --line: rgba(11, 22, 64, 0.13);
+    --line-soft: rgba(11, 22, 64, 0.07);
+  }
+}
+
+.strip {
+  background: #071033 !important;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+}
+.strip a { color: #93c5fd !important; }
+.strip a.r { color: rgba(255, 255, 255, 0.72) !important; }
