@@ -766,7 +766,7 @@
     background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.88) 42%, #ffffff 100%);
   }
   .partners-showcase {
-    max-width: 980px;
+    max-width: 860px;
     margin: 0 auto;
     background: var(--white);
     border: 1px solid var(--border);
@@ -779,12 +779,12 @@
   .partner-card {
     position: relative;
     background: var(--white);
-    padding: clamp(28px, 3.2vw, 38px) clamp(20px, 2.4vw, 28px);
+    padding: clamp(22px, 2.6vw, 30px) clamp(16px, 2vw, 24px);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 12px;
+    gap: 10px;
     border-right: 1px solid var(--border);
     transition: background 0.2s ease, transform 0.2s ease;
     text-decoration: none;
@@ -794,10 +794,10 @@
   .partner-card:hover { background: var(--surface); }
   .partner-logo-box {
     width: 100%;
-    max-width: 190px;
-    height: 76px;
+    max-width: 160px;
+    height: 64px;
     border-radius: 12px;
-    padding: 12px 18px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2415,13 +2415,18 @@
   }
   .faq-collage {
     position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: 170px 150px 70px;
-    gap: 14px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 135px 125px 40px;
+    gap: 12px;
     align-items: stretch;
   }
   .faq-photo {
+    min-width: 0;
+    min-height: 0;
     border-radius: 14px;
     overflow: hidden;
     background: var(--surface);
@@ -2440,14 +2445,14 @@
   .faq-photo-2 {
     grid-column: 7 / 13;
     grid-row: 1 / 2;
-    transform: translateY(-14px);
+    transform: translateY(-10px);
   }
   .faq-photo-3 {
     grid-column: 3 / 11;
     grid-row: 2 / 4;
     z-index: 2;
-    margin-top: -28px;
-    border: 6px solid var(--white);
+    margin-top: -22px;
+    border: 5px solid var(--white);
     box-shadow: 0 20px 44px rgba(6, 10, 36, 0.14);
   }
   .faq-list {
@@ -4201,7 +4206,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         <!-- 5. Sherif -->
         <article class="team-card">
           <div class="team-portrait">
-            <img src="/IMAGES/team/sherif.jpg" alt="Sumaila Sherif â€” AI / Entrepreneurship Lead &amp; Frontend Co-Lead" loading="lazy">
+            <img src="IMAGES/team/sherif.jpg" alt="Sumaila Sherif â€” AI / Entrepreneurship Lead &amp; Frontend Co-Lead" loading="lazy">
           </div>
           <div class="team-meta-row">
             <h3 class="team-name">Sumaila Sherif</h3>
@@ -4281,7 +4286,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
     <div class="partners-showcase">
       <article class="partner-card">
         <div class="partner-logo-box is-dark">
-          <img src="/IMAGES/partners/kambria.jpg" alt="Kambria â€” Accelerating Open Innovation" loading="lazy">
+          <img src="IMAGES/partners/kambria.jpg" alt="Kambria â€” Accelerating Open Innovation" loading="lazy">
         </div>
         <div class="partner-meta">
           <strong>Kambria &middot; SIIA</strong>
@@ -4291,7 +4296,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
 
       <article class="partner-card">
         <div class="partner-logo-box is-light">
-          <img src="/IMAGES/partners/sheinformed.jpg" alt="She Informed Initiative" loading="lazy">
+          <img src="IMAGES/partners/sheinformed.jpg" alt="She Informed Initiative" loading="lazy">
         </div>
         <div class="partner-meta">
           <strong>She Informed Initiative</strong>
@@ -4325,13 +4330,13 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
     <div class="faq-split">
       <div class="faq-collage" aria-label="Data, AI, and analytics highlights">
         <div class="faq-photo faq-photo-1">
-          <img src="/IMAGES/faq/faq-1.jpg" alt="Programming and data automation code" loading="lazy">
+          <img src="IMAGES/faq/faq-1.jpg" alt="Programming and data automation code" loading="lazy">
         </div>
         <div class="faq-photo faq-photo-2">
-          <img src="/IMAGES/faq/faq-2.webp" alt="AI-powered analytics and visual dashboards" loading="lazy">
+          <img src="IMAGES/faq/faq-2.webp" alt="AI-powered analytics and visual dashboards" loading="lazy">
         </div>
         <div class="faq-photo faq-photo-3">
-          <img src="/IMAGES/faq/faq-3.webp" alt="Interactive data analysis dashboard" loading="lazy">
+          <img src="IMAGES/faq/faq-3.webp" alt="Interactive data analysis dashboard" loading="lazy">
         </div>
       </div>
 
