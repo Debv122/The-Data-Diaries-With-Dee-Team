@@ -766,25 +766,25 @@
     background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.88) 42%, #ffffff 100%);
   }
   .partners-showcase {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     box-shadow: 0 22px 54px rgba(6, 10, 36, 0.10);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: hidden;
   }
   .partner-card {
     position: relative;
     background: var(--white);
-    padding: clamp(22px, 2.6vw, 30px) clamp(16px, 2vw, 24px);
+    padding: clamp(32px, 3.8vw, 46px) clamp(24px, 3vw, 40px);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
+    gap: 18px;
     border-right: 1px solid var(--border);
     transition: background 0.2s ease, transform 0.2s ease;
     text-decoration: none;
@@ -794,31 +794,17 @@
   .partner-card:hover { background: var(--surface); }
   .partner-logo-box {
     width: 100%;
-    max-width: 160px;
-    height: 64px;
-    border-radius: 12px;
-    padding: 10px 14px;
+    max-width: 340px;
+    height: 148px;
+    border-radius: 14px;
+    padding: 18px 26px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
   }
-  .partner-logo-box.is-dark  { background: #060a24; border: 1px solid rgba(6, 10, 36, 0.12); }
+  .partner-logo-box.is-dark  { background: #000000; border: 1px solid rgba(6, 10, 36, 0.14); }
   .partner-logo-box.is-light { background: #ffffff; border: 1px solid var(--border); }
-  .partner-logo-box.is-cta {
-    background: var(--brand-soft);
-    border: 1px dashed var(--border-strong);
-    color: var(--brand);
-  }
-  .partner-logo-box.is-cta svg {
-    width: 32px;
-    height: 32px;
-    stroke: var(--brand);
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
   .partner-logo-box img {
     max-width: 100%;
     max-height: 100%;
@@ -834,16 +820,15 @@
     text-align: center;
   }
   .partner-meta strong {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     color: var(--ink);
   }
   .partner-meta span {
-    font-size: 13px;
+    font-size: 13.5px;
     line-height: 1.5;
     color: var(--muted);
   }
-  .partner-card.is-cta-card .partner-meta strong { color: var(--brand); }
   @media (max-width: 780px) {
     .partners-showcase { grid-template-columns: 1fr; }
     .partner-card { border-right: none; border-bottom: 1px solid var(--border); }
@@ -4286,7 +4271,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
     <div class="partners-showcase">
       <article class="partner-card">
         <div class="partner-logo-box is-dark">
-          <img src="IMAGES/partners/kambria.jpg" alt="Kambria â€” Accelerating Open Innovation" loading="lazy">
+          <img src="IMAGES/partners/kambria.jpg" alt="Kambria — Accelerating Open Innovation" loading="lazy">
         </div>
         <div class="partner-meta">
           <strong>Kambria &middot; SIIA</strong>
@@ -4304,15 +4289,6 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
       </article>
 
-      <a href="#contact" class="partner-card is-cta-card">
-        <div class="partner-logo-box is-cta" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </div>
-        <div class="partner-meta">
-          <strong>Your Organisation</strong>
-          <span>Partner with Data With Dee &rarr;</span>
-        </div>
-      </a>
     </div>
   </div>
 </section>
