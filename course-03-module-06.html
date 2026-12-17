@@ -360,7 +360,7 @@
         </table>
       </div>
 
-      <p>The reason this separation matters: if branch name, city, product category and price all lived directly inside the Sales table, every single transaction row would repeat "Lekki, Lagos" or "Beverages, â‚¦1,200" over and over — and the moment a branch is renamed, you'd need to update thousands of rows instead of one. A star schema — one fact table surrounded by small dimension tables — keeps each fact in exactly one place.</p>
+      <p>The reason this separation matters: if branch name, city, product category and price all lived directly inside the Sales table, every single transaction row would repeat "Lekki, Lagos" or "Beverages, ₦1,200" over and over — and the moment a branch is renamed, you'd need to update thousands of rows instead of one. A star schema — one fact table surrounded by small dimension tables — keeps each fact in exactly one place.</p>
 
       <p class="pull">Grain matters here just as it did in SQL: one row in Sales is one transaction. Get that wrong in your head and every relationship you build afterward will misbehave in ways that are hard to trace back to the cause.</p>
 
