@@ -701,111 +701,73 @@
   .testi-wall-foot h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
   .testi-wall-foot p { font-size: 13.5px; color: var(--body); line-height: 1.6; }
 
-  /* â”€â”€â”€ PARTNERS & ALLIANCES (#partners) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ─── PARTNERS & ALLIANCES (#partners) ─────────────────── */
   .partners-band {
     position: relative;
-    background: linear-gradient(180deg, #0b1448 0%, #152278 36%, #eef2ff 72%, #ffffff 100%);
-    overflow: hidden;
+    background: #ffffff;
+    padding: clamp(60px, 7vw, 92px) clamp(20px, 5vw, 60px);
+    border-top: 1px solid #f1f5f9;
   }
   .partners-hero {
-    position: relative;
-    background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 38%, var(--brand) 100%);
-    padding: clamp(56px, 7vw, 88px) clamp(20px, 5vw, 60px) clamp(84px, 9vw, 118px);
-    overflow: hidden;
+    max-width: 720px;
+    margin: 0 auto clamp(38px, 5vw, 56px);
     text-align: center;
-    color: var(--white);
-  }
-  .partners-hero::before {
-    content: "";
-    position: absolute;
-    left: 6%;
-    top: -18%;
-    width: clamp(220px, 28vw, 380px);
-    height: clamp(220px, 28vw, 380px);
-    background: linear-gradient(145deg, rgba(6, 10, 36, 0.72), rgba(23, 33, 89, 0.35));
-    transform: rotate(-16deg);
-    border-radius: 18px;
-    pointer-events: none;
-  }
-  .partners-hero::after {
-    content: "";
-    position: absolute;
-    right: -4%;
-    top: -16%;
-    width: clamp(220px, 26vw, 360px);
-    height: clamp(220px, 26vw, 360px);
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, rgba(165, 171, 255, 0.34), rgba(79, 107, 255, 0.08) 68%, transparent 72%);
-    pointer-events: none;
   }
   .partners-top {
-    position: relative;
-    z-index: 1;
     max-width: 680px;
     margin: 0 auto;
   }
   .partners-label {
     font-family: var(--font-sans);
-    font-size: clamp(26px, 3.2vw, 38px);
+    font-size: clamp(26px, 3vw, 36px);
     font-weight: 800;
-    letter-spacing: -0.028em;
-    color: var(--white);
+    letter-spacing: -0.025em;
+    color: #111827;
     margin: 0 0 10px;
   }
   .partners-sub {
     font-size: 15px;
     line-height: 1.6;
-    color: rgba(226, 234, 255, 0.86);
+    color: #64748b;
     margin: 0;
   }
   .partners-grid-wrap {
-    position: relative;
-    z-index: 2;
-    padding: 0 clamp(20px, 5vw, 60px) clamp(56px, 7vw, 88px);
-    margin-top: clamp(-60px, -6vw, -44px);
-    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.88) 42%, #ffffff 100%);
+    max-width: 1120px;
+    margin: 0 auto;
   }
   .partners-showcase {
-    max-width: 960px;
-    margin: 0 auto;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 22px 54px rgba(6, 10, 36, 0.10);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: hidden;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3.2vw, 44px);
+    align-items: start;
   }
   .partner-card {
-    position: relative;
-    background: var(--white);
-    padding: clamp(32px, 3.8vw, 46px) clamp(24px, 3vw, 40px);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 18px;
-    border-right: 1px solid var(--border);
-    transition: background 0.2s ease, transform 0.2s ease;
+    gap: 14px;
+    padding: 8px 6px;
+    background: transparent;
+    border: none;
     text-decoration: none;
     color: inherit;
+    transition: transform 0.22s ease;
   }
-  .partner-card:nth-child(2n) { border-right: none; }
-  .partner-card:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-  .partner-card:hover { background: var(--surface); }
+  .partner-card:hover { transform: translateY(-3px); }
   .partner-logo-box {
     width: 100%;
-    max-width: 340px;
-    height: 148px;
-    border-radius: 14px;
-    padding: 18px 26px;
+    max-width: 210px;
+    height: 96px;
+    border-radius: 10px;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
   }
-  .partner-logo-box.is-dark  { background: #000000; border: 1px solid rgba(6, 10, 36, 0.14); }
-  .partner-logo-box.is-light { background: #ffffff; border: 1px solid var(--border); }
+  .partner-logo-box.is-dark  { background: #000000; }
+  .partner-logo-box.is-light { background: transparent; padding: 4px 8px; }
   .partner-logo-box img {
     max-width: 100%;
     max-height: 100%;
@@ -817,23 +779,27 @@
   .partner-meta {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     text-align: center;
   }
   .partner-meta strong {
-    font-size: 17px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: var(--ink);
+    color: #111827;
+    line-height: 1.35;
   }
   .partner-meta span {
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #64748b;
   }
-  @media (max-width: 780px) {
-    .partners-showcase { grid-template-columns: 1fr; }
-    .partner-card { border-right: none; border-bottom: 1px solid var(--border); }
-    .partner-card:last-child { border-bottom: none; }
+  @media (max-width: 900px) {
+    .partners-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  }
+  @media (max-width: 480px) {
+    .partners-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+    .partner-logo-box { height: 80px; }
   }
 
   /* â”€â”€â”€ COMMUNITY MISSION & TRACK RECORD (#about) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -4364,7 +4330,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
         <div class="partner-meta">
           <strong>Kambria &middot; SIIA</strong>
-          <span>Social Impact Innovation Alliance &middot; Impact Supporter</span>
+          <span>Impact Partner</span>
         </div>
       </article>
 
@@ -4374,7 +4340,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
         <div class="partner-meta">
           <strong>She Informed Initiative</strong>
-          <span>Official Community &amp; Impact Partner</span>
+          <span>Community Partner</span>
         </div>
       </article>
 
@@ -4384,7 +4350,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
         <div class="partner-meta">
           <strong>Public Value Academy</strong>
-          <span>Trust &middot; Excellence &middot; Public Value</span>
+          <span>Knowledge Partner</span>
         </div>
       </article>
 
@@ -4394,7 +4360,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
         <div class="partner-meta">
           <strong>Grabbit Express</strong>
-          <span>Eco-Friendly Delivery &amp; Logistics Partner</span>
+          <span>Logistics Partner</span>
         </div>
       </article>
 
