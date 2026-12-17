@@ -624,61 +624,177 @@
   .proof-quote { font-size: 13.5px; font-weight: 600; color: #1e293b; line-height: 1.45; }
   .proof-sub { font-size: 13px; color: #64748b; line-height: 1.5; }
 
-  /* ─── TESTIMONIALS (#testimonials) ─────────────────────── */
+  /* ─── TESTIMONIALS (#testimonials · Brand Navy Glow Carousel) ─── */
   .testimonials-sec {
-    background: var(--surface);
-    padding: var(--sec-pad) clamp(20px, 5vw, 60px);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .testimonials-inner { max-width: var(--max-w); margin: 0 auto; }
-  .testimonials-head { max-width: 680px; margin-bottom: 42px; }
-  .testimonials-head .section-sub { margin-bottom: 0; }
-  .testimonials-layout {
-    display: block;
-  }
-  .testimonials-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .testi-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 26px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: var(--shadow-xs);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  }
-  .testi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  .testi-card.featured {
-    background: linear-gradient(145deg, #070f2e 0%, #112266 100%);
-    border-color: rgba(147,197,253,0.22);
+    position: relative;
+    background: linear-gradient(180deg, #04081a 0%, #071033 55%, #050b24 100%);
+    padding: clamp(68px, 8vw, 108px) 0 clamp(56px, 6.5vw, 84px);
+    border-top: 1px solid rgba(147, 197, 253, 0.12);
+    border-bottom: 1px solid rgba(147, 197, 253, 0.12);
+    overflow: hidden;
     color: var(--white);
   }
-  .testi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .testi-tag {
-    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 999px;
-    background: var(--brand-soft); color: var(--brand);
+  .testimonials-inner {
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
   }
-  .testi-card.featured .testi-tag { background: rgba(255,255,255,0.12); color: #bfdbfe; }
-  .testi-stars { color: #f59e0b; font-size: 12px; letter-spacing: 1px; }
+  .testimonials-head {
+    text-align: center;
+    padding: 0 20px;
+    margin: 0 auto -22px;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .testimonials-watermark {
+    font-family: var(--font-sans);
+    font-size: clamp(54px, 9.8vw, 126px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin: 0;
+    background: linear-gradient(180deg, #ffffff 15%, rgba(191, 219, 254, 0.48) 70%, rgba(27, 35, 230, 0.08) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+  }
+  .testi-marquee {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    overflow: hidden;
+    padding: 36px 0 18px;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+  .testi-track {
+    display: flex;
+    gap: 22px;
+    width: max-content;
+    will-change: transform;
+  }
+  @keyframes testiStream {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .testi-track {
+      animation: testiStream 44s linear infinite;
+    }
+  }
+  .testi-marquee:hover .testi-track,
+  .testimonials-sec.is-paused .testi-track {
+    animation-play-state: paused;
+  }
+  .testi-card {
+    --glow: #3b82f6;
+    position: relative;
+    flex: 0 0 320px;
+    min-height: 318px;
+    border-radius: 18px;
+    padding: 46px 26px 26px;
+    background:
+      radial-gradient(70% 48% at 50% 0%, color-mix(in srgb, var(--glow) 26%, transparent) 0%, transparent 100%),
+      linear-gradient(180deg, rgba(11, 21, 58, 0.92) 0%, rgba(5, 10, 30, 0.96) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.14);
+    box-shadow: 0 22px 46px -24px rgba(2, 6, 23, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .testi-card::after {
+    content: "";
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent 0%, var(--glow) 50%, transparent 100%);
+    opacity: 0.7;
+  }
+  .testi-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--glow) 55%, rgba(255, 255, 255, 0.2));
+  }
+  .testi-orb {
+    position: absolute;
+    top: -23px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #16255c 0%, #071033 100%);
+    border: 1px solid color-mix(in srgb, var(--glow) 48%, rgba(255, 255, 255, 0.22));
+    box-shadow: 0 0 24px -4px var(--glow), 0 8px 18px rgba(2, 6, 23, 0.7);
+    display: grid;
+    place-items: center;
+    color: var(--glow);
+  }
+  .testi-orb svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .testi-quote {
-    font-size: 15px; line-height: 1.7; color: var(--ink-2); flex: 1;
+    font-size: 15px;
+    line-height: 1.68;
+    font-weight: 500;
+    color: rgba(241, 245, 255, 0.92);
+    margin: auto 0;
   }
-  .testi-card.featured .testi-quote { color: rgba(255,255,255,0.92); }
   .testi-author {
-    padding-top: 12px; border-top: 1px solid var(--border);
-    font-size: 13px; font-weight: 700; color: var(--ink);
+    padding-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
   }
-  .testi-author span { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .testi-card.featured .testi-author { border-top-color: rgba(255,255,255,0.12); color: var(--white); }
-  .testi-card.featured .testi-author span { color: rgba(255,255,255,0.68); }
+  .testi-author span {
+    display: block;
+    font-weight: 500;
+    font-size: 11.5px;
+    color: rgba(191, 219, 254, 0.68);
+    margin-top: 3px;
+  }
+  .testi-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+  }
+  .testi-toggle-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(147, 197, 253, 0.24);
+    color: #dbeafe;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .testi-toggle-btn:hover {
+    background: rgba(27, 35, 230, 0.32);
+    border-color: rgba(147, 197, 253, 0.5);
+  }
+  @media (max-width: 640px) {
+    .testi-card { flex: 0 0 280px; min-height: 295px; padding: 42px 22px 24px; }
+    .testi-marquee { mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%); }
+  }
 
   /* ─── PARTNERS & ALLIANCES (#partners) ─────────────────── */
   .partners-band {
@@ -4037,70 +4153,116 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
 
 <!-- CONTACT -->
 <!-- TESTIMONIALS -->
-<section class="testimonials-sec" id="testimonials">
+<section class="testimonials-sec" id="testimonials" aria-label="Testimonials">
   <div class="testimonials-inner">
     <div class="testimonials-head">
-      <div class="section-kicker">Testimonials</div>
-      <h2>What learners, mentees &amp; teams say</h2>
-      <p class="section-sub">Real recommendations and feedback from community members, mentees, and organisations who have trained and grown with The Data Diaries With Dee.</p>
+      <h2 class="testimonials-watermark">Testimonials</h2>
     </div>
 
-    <div class="testimonials-layout">
-      <div class="testimonials-cards">
-        <article class="testi-card featured">
-          <div class="testi-top">
-            <span class="testi-tag">Corporate Training</span>
-            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <div class="testi-marquee">
+      <div class="testi-track">
+        <!-- Set 1: 6 real testimonials -->
+        <article class="testi-card" style="--glow:#3b82f6;">
+          <div class="testi-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
           </div>
           <p class="testi-quote">&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</p>
           <div class="testi-author">Finance Manager<span>Accra-based Organisation</span></div>
         </article>
 
-        <article class="testi-card">
-          <div class="testi-top">
-            <span class="testi-tag">Mentorship</span>
-            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <article class="testi-card" style="--glow:#6366f1;">
+          <div class="testi-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <p class="testi-quote">&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</p>
           <div class="testi-author">Community Mentee<span>The Data Diaries With Dee Cohort</span></div>
         </article>
 
-        <article class="testi-card">
-          <div class="testi-top">
-            <span class="testi-tag">Community</span>
-            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <article class="testi-card" style="--glow:#38bdf8;">
+          <div class="testi-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           </div>
-          <p class="testi-quote">&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills, gain insights, and grow in my data journey.&rdquo;</p>
+          <p class="testi-quote">&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills and grow.&rdquo;</p>
           <div class="testi-author">IT Student<span>Data Diaries Community Member</span></div>
         </article>
 
-        <article class="testi-card">
-          <div class="testi-top">
-            <span class="testi-tag">Research &amp; Data</span>
-            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <article class="testi-card" style="--glow:#10b981;">
+          <div class="testi-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           </div>
           <p class="testi-quote">&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</p>
           <div class="testi-author">Data &amp; Research Learner<span>Summer Research Mentee</span></div>
         </article>
 
-        <article class="testi-card">
-          <div class="testi-top">
-            <span class="testi-tag">Consistency</span>
-            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <article class="testi-card" style="--glow:#4f6bff;">
+          <div class="testi-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
           <p class="testi-quote">&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</p>
           <div class="testi-author">Community Member<span>WhatsApp &amp; LinkedIn Network</span></div>
         </article>
 
-        <article class="testi-card">
-          <div class="testi-top">
-            <span class="testi-tag">Community Support</span>
-            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <article class="testi-card" style="--glow:#06b6d4;">
+          <div class="testi-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <p class="testi-quote">&ldquo;I really appreciate your efforts so far. You have done so much for me.&rdquo;</p>
+          <div class="testi-author">Community Member<span>Accra, Ghana</span></div>
+        </article>
+
+        <!-- Set 2: Seamless loop duplicate (hidden from assistive tech) -->
+        <article class="testi-card" style="--glow:#3b82f6;" aria-hidden="true">
+          <div class="testi-orb">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <p class="testi-quote">&ldquo;Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.&rdquo;</p>
+          <div class="testi-author">Finance Manager<span>Accra-based Organisation</span></div>
+        </article>
+
+        <article class="testi-card" style="--glow:#6366f1;" aria-hidden="true">
+          <div class="testi-orb">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <p class="testi-quote">&ldquo;You really inspire me. Thank you for the mentorship opportunity when I was at my lowest.&rdquo;</p>
+          <div class="testi-author">Community Mentee<span>The Data Diaries With Dee Cohort</span></div>
+        </article>
+
+        <article class="testi-card" style="--glow:#38bdf8;" aria-hidden="true">
+          <div class="testi-orb">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <p class="testi-quote">&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills and grow.&rdquo;</p>
+          <div class="testi-author">IT Student<span>Data Diaries Community Member</span></div>
+        </article>
+
+        <article class="testi-card" style="--glow:#10b981;" aria-hidden="true">
+          <div class="testi-orb">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <p class="testi-quote">&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</p>
+          <div class="testi-author">Data &amp; Research Learner<span>Summer Research Mentee</span></div>
+        </article>
+
+        <article class="testi-card" style="--glow:#4f6bff;" aria-hidden="true">
+          <div class="testi-orb">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testi-quote">&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</p>
+          <div class="testi-author">Community Member<span>WhatsApp &amp; LinkedIn Network</span></div>
+        </article>
+
+        <article class="testi-card" style="--glow:#06b6d4;" aria-hidden="true">
+          <div class="testi-orb">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <p class="testi-quote">&ldquo;I really appreciate your efforts so far. You have done so much for me.&rdquo;</p>
           <div class="testi-author">Community Member<span>Accra, Ghana</span></div>
         </article>
       </div>
+    </div>
+
+    <div class="testi-controls">
+      <button type="button" class="testi-toggle-btn" id="testi-toggle">Pause</button>
     </div>
   </div>
 </section>
@@ -5082,13 +5244,21 @@ window.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 3. Infinity Gallery accessible Pause / Play button (WCAG 2.2.2)
+  // 3. Infinity Gallery & Testimonials accessible Pause / Play buttons (WCAG 2.2.2)
   var galSec = document.getElementById('gallery');
   var galBtn = document.getElementById('gallery-toggle');
   if (galSec && galBtn) {
     galBtn.addEventListener('click', function () {
       var paused = galSec.classList.toggle('is-paused');
       galBtn.textContent = paused ? 'Play gallery' : 'Pause gallery';
+    });
+  }
+  var testiSec = document.getElementById('testimonials');
+  var testiBtn = document.getElementById('testi-toggle');
+  if (testiSec && testiBtn) {
+    testiBtn.addEventListener('click', function () {
+      var paused = testiSec.classList.toggle('is-paused');
+      testiBtn.textContent = paused ? 'Play' : 'Pause';
     });
   }
 
