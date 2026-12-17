@@ -105,14 +105,14 @@ flowchart LR
 
 ## 4. Phased Execution Roadmap
 
-### Phase 1 — Immediate Website & Brand Updates (1 Session)
-- [ ] Confirm Deborah's exact full name and update her role to **Founder & Project Lead**.
-- [ ] Apply circular/round portrait frames (`border-radius: 50%`) to all Team cards.
-- [ ] Inspect `https://global-sustainability-challengesola.vercel.app/#team` and replicate the role description hover/reveal effect across all Team cards.
-- [ ] Save Amara Florence Okeke's photo (`IMAGES/team/amara.jpg`) and add her Team card.
-- [ ] Save 3rd & 4th partner logos (`IMAGES/partners/...`) and add both cards to **Our Partners**.
-- [ ] Update footer contact link to `datadiarieswithdee@gmail.com` and verify contact form routing.
-- [ ] Commit & push to `origin/main` and verify live on Vercel.
+### Phase 1 — Immediate Website & Brand Updates (Completed)
+- [x] Confirm Deborah's exact full name (**Adeolu Deborah Boluwatife ("Dee")**) and update her role to **Founder & Project Lead**.
+- [x] Apply circular/round portrait frames (`border-radius: 50%`) to all Team cards.
+- [x] Inspect `https://global-sustainability-challengesola.vercel.app/#team` and replicate the role description hover/focus-within expand & chevron-rotate reveal effect across all Team cards.
+- [x] Save Amara Florence Okeke's photo (`IMAGES/team/amara.jpg`) and add her Team card (**Curriculum Lead**).
+- [x] Save 3rd & 4th partner logos (`IMAGES/partners/public-value-partner.jpg` and `IMAGES/partners/grabbit-express.jpg`) and add both cards (**Public Value Academy** & **Grabbit Express**) to **Our Partners**.
+- [x] Update footer contact link to `datadiarieswithdee@gmail.com`.
+- [x] Commit & push to `origin/main`.
 
 ### Phase 2 — Community Integration Inside Courses (1 Session)
 - [ ] Add `community_members` table to `supabase/schema.sql`.

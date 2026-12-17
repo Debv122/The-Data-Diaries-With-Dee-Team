@@ -790,7 +790,8 @@
     text-decoration: none;
     color: inherit;
   }
-  .partner-card:last-child { border-right: none; }
+  .partner-card:nth-child(2n) { border-right: none; }
+  .partner-card:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
   .partner-card:hover { background: var(--surface); }
   .partner-logo-box {
     width: 100%;
@@ -1150,13 +1151,15 @@
   }
   .team-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: clamp(18px, 2.2vw, 28px);
-    row-gap: clamp(28px, 3.5vw, 40px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(22px, 3vw, 38px);
+    row-gap: clamp(32px, 4vw, 48px);
   }
   .team-card {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -1165,16 +1168,25 @@
   }
   .team-portrait {
     position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
+    width: clamp(164px, 16vw, 212px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
     background: linear-gradient(160deg, #b8b2a8 0%, #9c968c 100%);
+    border: 3px solid #ffffff;
+    box-shadow: 0 12px 30px rgba(11, 22, 64, 0.12), 0 0 0 1px rgba(27, 35, 230, 0.14);
     overflow: hidden;
     display: grid;
     place-items: center;
-    margin-bottom: 16px;
+    margin: 0 auto 18px;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease;
   }
   .team-portrait.is-lead {
     background: linear-gradient(160deg, #21295c 0%, #10163b 100%);
+    box-shadow: 0 14px 34px rgba(27, 35, 230, 0.18), 0 0 0 2px rgba(27, 35, 230, 0.35);
+  }
+  .team-card:hover .team-portrait {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(27, 35, 230, 0.18), 0 0 0 2px rgba(27, 35, 230, 0.28);
   }
   .team-portrait img {
     display: block;
@@ -1221,9 +1233,9 @@
   .team-meta-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 4px;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   .team-name {
     font-family: 'Playfair Display', Georgia, serif;
@@ -1246,14 +1258,64 @@
   }
   .team-linkedin:hover { color: var(--brand); transform: translateY(-1px); }
   .team-linkedin svg { width: 17px; height: 17px; fill: currentColor; }
+  .team-role-group {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    cursor: pointer;
+    outline: none;
+  }
   .team-role {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     font-family: var(--font-sans);
     font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: #4b5563;
     margin: 0;
+    transition: color 0.22s ease;
+  }
+  .team-role-chevron {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    transition: transform 0.32s cubic-bezier(.2,.7,.2,1);
+  }
+  .team-desc-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: grid-template-rows 0.34s cubic-bezier(.2,.7,.2,1), opacity 0.28s ease, transform 0.32s cubic-bezier(.2,.7,.2,1);
+  }
+  .team-desc-inner {
+    overflow: hidden;
+  }
+  .team-role-group:hover .team-role,
+  .team-role-group:focus-within .team-role,
+  .team-card:hover .team-role {
+    color: var(--brand);
+  }
+  .team-role-group:hover .team-role-chevron,
+  .team-role-group:focus-within .team-role-chevron,
+  .team-card:hover .team-role-chevron {
+    transform: rotate(180deg);
+  }
+  .team-role-group:hover .team-desc-reveal,
+  .team-role-group:focus-within .team-desc-reveal,
+  .team-card:hover .team-desc-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
   }
 
   /* Bottom editorial consistency / values strip */
@@ -4131,22 +4193,24 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         <!-- 1. Dee -->
         <article class="team-card">
           <div class="team-portrait is-lead">
-            <img src="/IMAGES/team/dee.jpg" alt="Adeolu Deborah (Dee) â€” Founder &amp; Community Management" loading="lazy">
+            <img src="IMAGES/team/dee.jpg" alt="Adeolu Deborah Boluwatife (Dee) — Founder &amp; Project Lead" loading="lazy">
           </div>
           <div class="team-meta-row">
-            <h3 class="team-name">Adeolu Deborah (&ldquo;Dee&rdquo;)</h3>
+            <h3 class="team-name">Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;)</h3>
             <a class="team-linkedin" href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener" aria-label="Adeolu Deborah Boluwatife on LinkedIn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
           </div>
-          <p class="team-role">Founder &amp; Community Management</p>
-          <p class="team-desc">Oversees community engagement, mentors, mentees, partners, live events, newsletters, and cross-platform growth.</p>
+          <div class="team-role-group" tabindex="0">
+            <p class="team-role"><span>Founder &amp; Project Lead</span><svg class="team-role-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></p>
+            <div class="team-desc-reveal"><div class="team-desc-inner"><p class="team-desc">Leads project vision, community engagement, mentors, mentees, partners, live events, newsletters, and cross-platform growth.</p></div></div>
+          </div>
         </article>
 
         <!-- 2. Belinda -->
         <article class="team-card">
           <div class="team-portrait">
-            <img src="/IMAGES/team/belinda.jpg" alt="Belinda â€” Content Manager / Builder Lead" loading="lazy">
+            <img src="IMAGES/team/belinda.jpg" alt="Belinda — Content Manager / Builder Lead" loading="lazy">
           </div>
           <div class="team-meta-row">
             <h3 class="team-name">Belinda</h3>
@@ -4154,14 +4218,16 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
           </div>
-          <p class="team-role">Content Manager / Builder &middot; Lead</p>
-          <p class="team-desc">Plans site content structure and publishing calendar, editing pages, blog posts, and mentorship recaps for consistent voice.</p>
+          <div class="team-role-group" tabindex="0">
+            <p class="team-role"><span>Content Manager / Builder &middot; Lead</span><svg class="team-role-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></p>
+            <div class="team-desc-reveal"><div class="team-desc-inner"><p class="team-desc">Plans site content structure and publishing calendar, editing pages, blog posts, and mentorship recaps for consistent voice.</p></div></div>
+          </div>
         </article>
 
         <!-- 3. Anita -->
         <article class="team-card">
           <div class="team-portrait">
-            <img src="/IMAGES/team/anita.jpg" alt="Anita Nsiah Donkor â€” Creative Lead &amp; AI / Entrepreneurship Co-Lead" loading="lazy">
+            <img src="IMAGES/team/anita.jpg" alt="Anita Nsiah Donkor — Creative Lead &amp; AI / Entrepreneurship Co-Lead" loading="lazy">
           </div>
           <div class="team-meta-row">
             <h3 class="team-name">Anita Nsiah Donkor</h3>
@@ -4169,14 +4235,16 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
           </div>
-          <p class="team-role">Creative Lead &middot; AI / Entrepreneurship Co-Lead</p>
-          <p class="team-desc">Owns visual identity, banners, and campaign ideas while driving AI tools, entrepreneurship spotlights, and startup resources.</p>
+          <div class="team-role-group" tabindex="0">
+            <p class="team-role"><span>Creative Lead &middot; AI / Entrepreneurship Co-Lead</span><svg class="team-role-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></p>
+            <div class="team-desc-reveal"><div class="team-desc-inner"><p class="team-desc">Owns visual identity, banners, and campaign ideas while driving AI tools, entrepreneurship spotlights, and startup resources.</p></div></div>
+          </div>
         </article>
 
         <!-- 4. Tayyaba -->
         <article class="team-card">
           <div class="team-portrait">
-            <img src="/IMAGES/team/tayyaba.jpg" alt="Tayyaba Noor Ansari â€” Frontend / UI Lead &amp; STEM Educator Lead" loading="lazy">
+            <img src="IMAGES/team/tayyaba.jpg" alt="Tayyaba Noor Ansari — Frontend / UI Lead &amp; STEM Educator Lead" loading="lazy">
           </div>
           <div class="team-meta-row">
             <h3 class="team-name">Tayyaba Noor Ansari</h3>
@@ -4184,14 +4252,16 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
           </div>
-          <p class="team-role">Frontend / UI Lead &amp; STEM Educator Lead</p>
-          <p class="team-desc">Leads site UI architecture, responsiveness, and accessibility while crafting beginner-friendly Data, AI, and Cybersecurity tutorials.</p>
+          <div class="team-role-group" tabindex="0">
+            <p class="team-role"><span>Frontend / UI Lead &amp; STEM Educator Lead</span><svg class="team-role-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></p>
+            <div class="team-desc-reveal"><div class="team-desc-inner"><p class="team-desc">Leads site UI architecture, responsiveness, and accessibility while crafting beginner-friendly Data, AI, and Cybersecurity tutorials.</p></div></div>
+          </div>
         </article>
 
         <!-- 5. Sherif -->
         <article class="team-card">
           <div class="team-portrait">
-            <img src="IMAGES/team/sherif.jpg" alt="Sumaila Sherif â€” AI / Entrepreneurship Lead &amp; Frontend Co-Lead" loading="lazy">
+            <img src="IMAGES/team/sherif.jpg" alt="Sumaila Sherif — AI / Entrepreneurship Lead &amp; Frontend Co-Lead" loading="lazy">
           </div>
           <div class="team-meta-row">
             <h3 class="team-name">Sumaila Sherif</h3>
@@ -4199,8 +4269,27 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
           </div>
-          <p class="team-role">AI / Entrepreneurship Lead &middot; Frontend Co-Lead</p>
-          <p class="team-desc">Leads AI tools, startup spotlights, and intelligent platform features while co-leading frontend UI architecture, testing, and launch.</p>
+          <div class="team-role-group" tabindex="0">
+            <p class="team-role"><span>AI / Entrepreneurship Lead &middot; Frontend Co-Lead</span><svg class="team-role-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></p>
+            <div class="team-desc-reveal"><div class="team-desc-inner"><p class="team-desc">Leads AI tools, startup spotlights, and intelligent platform features while co-leading frontend UI architecture, testing, and launch.</p></div></div>
+          </div>
+        </article>
+
+        <!-- 6. Amara -->
+        <article class="team-card">
+          <div class="team-portrait">
+            <img src="IMAGES/team/amara.jpg" alt="Amara Florence Okeke — Curriculum Lead" loading="lazy">
+          </div>
+          <div class="team-meta-row">
+            <h3 class="team-name">Amara Florence Okeke</h3>
+            <a class="team-linkedin" href="#contact" aria-label="Connect with Amara Florence Okeke">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+          <div class="team-role-group" tabindex="0">
+            <p class="team-role"><span>Curriculum Lead</span><svg class="team-role-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></p>
+            <div class="team-desc-reveal"><div class="team-desc-inner"><p class="team-desc">Designs structured, hands-on Data and AI learning tracks, module drills, and capstone projects aligned with real workplace skills.</p></div></div>
+          </div>
         </article>
       </div>
 
@@ -4289,6 +4378,26 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
       </article>
 
+      <article class="partner-card">
+        <div class="partner-logo-box is-dark">
+          <img src="IMAGES/partners/public-value-partner.jpg" alt="Public Value Academy — Trust, Excellence, Public Value" loading="lazy">
+        </div>
+        <div class="partner-meta">
+          <strong>Public Value Academy</strong>
+          <span>Trust &middot; Excellence &middot; Public Value</span>
+        </div>
+      </article>
+
+      <article class="partner-card">
+        <div class="partner-logo-box is-dark">
+          <img src="IMAGES/partners/grabbit-express.jpg" alt="Grabbit Express" loading="lazy">
+        </div>
+        <div class="partner-meta">
+          <strong>Grabbit Express</strong>
+          <span>Eco-Friendly Delivery &amp; Logistics Partner</span>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -4365,9 +4474,9 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
             <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <span>Accra, Ghana &middot; Online across Africa</span>
           </div>
-          <a href="mailto:Thedatadiarieswithdee@gmail.com" class="contact-info-item">
+          <a href="mailto:datadiarieswithdee@gmail.com" class="contact-info-item">
             <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-            <span>Thedatadiarieswithdee@gmail.com</span>
+            <span>datadiarieswithdee@gmail.com</span>
           </a>
         </div>
         <div class="social-row">
