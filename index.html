@@ -635,15 +635,12 @@
   .testimonials-head { max-width: 680px; margin-bottom: 42px; }
   .testimonials-head .section-sub { margin-bottom: 0; }
   .testimonials-layout {
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 24px;
-    align-items: stretch;
+    display: block;
   }
   .testimonials-cards {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
   .testi-card {
     background: var(--white);
@@ -682,24 +679,6 @@
   .testi-author span { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
   .testi-card.featured .testi-author { border-top-color: rgba(255,255,255,0.12); color: var(--white); }
   .testi-card.featured .testi-author span { color: rgba(255,255,255,0.68); }
-  .testi-wall-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-xs);
-  }
-  .testi-wall-shot {
-    flex: 1; min-height: 260px; background: #0c1236; overflow: hidden; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; padding: 10px;
-  }
-  .testi-wall-shot img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; transition: transform 0.35s ease; }
-  .testi-wall-shot:hover img { transform: scale(1.03); }
-  .testi-wall-foot { padding: 20px 22px; }
-  .testi-wall-foot h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-  .testi-wall-foot p { font-size: 13.5px; color: var(--body); line-height: 1.6; }
 
   /* ─── PARTNERS & ALLIANCES (#partners) ─────────────────── */
   .partners-band {
@@ -2704,8 +2683,7 @@
     .hero-inner { grid-template-columns: 1fr; gap: 32px; }
     .hero-left { max-width: 100%; }
     .hero-proof-grid { grid-template-columns: 1fr; }
-    .testimonials-layout { grid-template-columns: 1fr; }
-    .testimonials-cards { grid-template-columns: 1fr; }
+    .testimonials-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .vision-header { grid-template-columns: 1fr; gap: 18px; }
     .vision-bento { grid-template-columns: 1fr; }
     .story-photo-card { min-height: 320px; }
@@ -2732,6 +2710,7 @@
     .tablist { justify-content: flex-start; }
   }
   @media (max-width: 560px) {
+    .testimonials-cards { grid-template-columns: 1fr; }
     .hero-stats { grid-template-columns: 1fr; }
     .team-grid { grid-template-columns: 1fr; }
     .team-values-grid { grid-template-columns: 1fr; }
@@ -4103,11 +4082,29 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
 
         <article class="testi-card">
           <div class="testi-top">
+            <span class="testi-tag">Community</span>
+            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p class="testi-quote">&ldquo;I am an IT student with a passion for technology, data, and problem-solving. I am excited to be part of the Data Diaries with Dee community to learn new skills, gain insights, and grow in my data journey.&rdquo;</p>
+          <div class="testi-author">IT Student<span>Data Diaries Community Member</span></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-top">
             <span class="testi-tag">Research &amp; Data</span>
             <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           </div>
-          <p class="testi-quote">&ldquo;I never approached any problem in this way. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</p>
-          <div class="testi-author">Data &amp; Research Learner<span>Community Member</span></div>
+          <p class="testi-quote">&ldquo;Thank you. I never approached any problem in this way&mdash;it&rsquo;s really amazing advice. I am doing research for the first time this summer and I will surely apply this rule.&rdquo;</p>
+          <div class="testi-author">Data &amp; Research Learner<span>Summer Research Mentee</span></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="testi-top">
+            <span class="testi-tag">Consistency</span>
+            <span class="testi-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p class="testi-quote">&ldquo;I&rsquo;m glad&mdash;I just love your consistency. Keep going, Dee.&rdquo;</p>
+          <div class="testi-author">Community Member<span>WhatsApp &amp; LinkedIn Network</span></div>
         </article>
 
         <article class="testi-card">
@@ -4119,16 +4116,6 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
           <div class="testi-author">Community Member<span>Accra, Ghana</span></div>
         </article>
       </div>
-
-      <article class="testi-wall-card">
-        <div class="testi-wall-shot" onclick="openLightbox('v1')">
-          <img src="/IMAGES/community-voices.jpg" alt="Real messages and recommendations from community members" loading="lazy">
-        </div>
-        <div class="testi-wall-foot">
-          <h3>Real messages from the community</h3>
-          <p>Click to inspect unedited notes shared by mentees and learners across our WhatsApp, LinkedIn, and mentorship cohorts.</p>
-        </div>
-      </article>
     </div>
   </div>
 </section>
