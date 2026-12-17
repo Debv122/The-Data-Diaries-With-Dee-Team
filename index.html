@@ -624,17 +624,17 @@
   .proof-quote { font-size: 13.5px; font-weight: 600; color: #1e293b; line-height: 1.45; }
   .proof-sub { font-size: 13px; color: #64748b; line-height: 1.5; }
 
-  /* ─── TESTIMONIALS (#testimonials · Brand Blue Glow Carousel) ─── */
+  /* ─── TESTIMONIALS (#testimonials · Light Brand Blue Glow Carousel) ─── */
   .testimonials-sec {
     position: relative;
     background:
-      radial-gradient(65% 50% at 50% 0%, rgba(59, 130, 246, 0.28) 0%, transparent 72%),
-      linear-gradient(180deg, #0e1e5c 0%, #152d82 55%, #10246b 100%);
+      radial-gradient(65% 50% at 50% 0%, rgba(27, 35, 230, 0.08) 0%, transparent 72%),
+      linear-gradient(180deg, #f3f6ff 0%, #eaf0ff 55%, #f6f8ff 100%);
     padding: clamp(68px, 8vw, 108px) 0 clamp(60px, 7vw, 88px);
-    border-top: 1px solid rgba(191, 219, 254, 0.18);
-    border-bottom: 1px solid rgba(191, 219, 254, 0.18);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     overflow: hidden;
-    color: var(--white);
+    color: var(--ink);
   }
   .testimonials-inner {
     max-width: 100%;
@@ -656,7 +656,7 @@
     letter-spacing: -0.04em;
     line-height: 0.95;
     margin: 0;
-    background: linear-gradient(180deg, #ffffff 22%, rgba(219, 234, 254, 0.62) 72%, rgba(147, 197, 253, 0.16) 100%);
+    background: linear-gradient(180deg, #0b1640 12%, rgba(27, 35, 230, 0.55) 68%, rgba(27, 35, 230, 0.08) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -690,25 +690,24 @@
     animation-play-state: paused;
   }
   .testi-card {
-    --glow: #60a5fa;
+    --glow: #1b23e6;
     position: relative;
     flex: 0 0 320px;
     min-height: 318px;
     border-radius: 18px;
     padding: 46px 26px 26px;
     background:
-      radial-gradient(72% 48% at 50% 0%, color-mix(in srgb, var(--glow) 32%, transparent) 0%, transparent 100%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 36, 107, 0.72) 100%);
-    border: 1px solid rgba(191, 219, 254, 0.24);
-    box-shadow: 0 20px 44px -22px rgba(6, 14, 48, 0.55);
-    backdrop-filter: blur(10px);
+      radial-gradient(75% 42% at 50% 0%, color-mix(in srgb, var(--glow) 13%, transparent) 0%, transparent 100%),
+      #ffffff;
+    border: 1px solid #dbe4f8;
+    box-shadow: 0 18px 40px -22px rgba(11, 22, 64, 0.14);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     justify-content: space-between;
     gap: 20px;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
   .testi-card::after {
     content: "";
@@ -716,14 +715,15 @@
     left: 22%;
     right: 22%;
     bottom: -1px;
-    height: 2px;
+    height: 2.5px;
     border-radius: 999px;
     background: linear-gradient(90deg, transparent 0%, var(--glow) 50%, transparent 100%);
-    opacity: 0.85;
+    opacity: 0.75;
   }
   .testi-card:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--glow) 62%, rgba(255, 255, 255, 0.35));
+    border-color: color-mix(in srgb, var(--glow) 45%, #dbe4f8);
+    box-shadow: 0 24px 48px -22px rgba(27, 35, 230, 0.2);
   }
   .testi-orb {
     position: absolute;
@@ -733,12 +733,12 @@
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #2546b8 0%, #10246b 100%);
-    border: 1px solid color-mix(in srgb, var(--glow) 55%, rgba(255, 255, 255, 0.35));
-    box-shadow: 0 0 24px -4px var(--glow), 0 8px 18px rgba(7, 16, 51, 0.45);
+    background: #ffffff;
+    border: 1.5px solid color-mix(in srgb, var(--glow) 35%, #dbe4f8);
+    box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--glow) 45%, rgba(11, 22, 64, 0.15));
     display: grid;
     place-items: center;
-    color: #ffffff;
+    color: var(--glow);
   }
   .testi-orb svg {
     width: 20px;
@@ -753,22 +753,28 @@
     font-size: 15px;
     line-height: 1.68;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.95);
+    color: #1e293b;
     margin: auto 0;
   }
   .testi-author {
-    padding-top: 12px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.35;
+    padding-top: 14px;
+    border-top: 1px solid #eef2ff;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--brand);
+    line-height: 1.3;
   }
   .testi-author span {
     display: block;
-    font-weight: 500;
-    font-size: 11.5px;
-    color: rgba(219, 234, 254, 0.8);
-    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5a6685;
+    margin-top: 4px;
   }
   @media (max-width: 640px) {
     .testi-card { flex: 0 0 280px; min-height: 295px; padding: 42px 22px 24px; }
