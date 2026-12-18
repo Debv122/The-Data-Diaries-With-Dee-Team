@@ -2383,10 +2383,13 @@
   }
   .mentor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
   .mentor-shot {
-    background: #0c1236; aspect-ratio: 4 / 3; overflow: hidden;
-    display: flex; align-items: center; justify-content: center; padding: 8px;
+    background: #0c1236; aspect-ratio: 3 / 2; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; padding: 0;
   }
-  .mentor-shot img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+  .mentor-shot.is-portrait {
+    aspect-ratio: 480 / 622;
+  }
+  .mentor-shot img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
   .mentor-body { padding: 18px 20px 22px; }
   .mentor-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
   .mentor-role { font-size: 13px; color: var(--brand); font-weight: 600; line-height: 1.45; margin-bottom: 8px; }
@@ -3898,7 +3901,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
       <div class="tab-panel-inner">
         <div class="mentor-grid" style="margin-top:0;">
       <div class="mentor-card" onclick="openLightbox('m1')">
-        <div class="mentor-shot"><img src="/IMAGES/mentor-01.jpg" alt="Dumevi Bright Selorm — mentor, The Data Diaries With Dee" loading="lazy"></div>
+        <div class="mentor-shot is-portrait"><img src="IMAGES/mentor-01.jpg" alt="Dumevi Bright Selorm — mentor, The Data Diaries With Dee" loading="lazy"></div>
         <div class="mentor-body">
           <div class="mentor-name">Dumevi Bright Selorm</div>
           <div class="mentor-role">Founder &amp; CEO, BeSTEM Innovation Hub · Co-founder, Payva Payment Cards</div>
@@ -3906,7 +3909,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
       </div>
       <div class="mentor-card" onclick="openLightbox('m2')">
-        <div class="mentor-shot"><img src="/IMAGES/mentor-02.jpg" alt="Lydia Quayson — mentor, The Data Diaries With Dee" loading="lazy"></div>
+        <div class="mentor-shot is-portrait"><img src="IMAGES/mentor-02.jpg" alt="Lydia Quayson — mentor, The Data Diaries With Dee" loading="lazy"></div>
         <div class="mentor-body">
           <div class="mentor-name">Lydia Quayson</div>
           <div class="mentor-role">Strategic Leadership &amp; HR Consultant</div>
@@ -3914,7 +3917,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
       </div>
       <div class="mentor-card" onclick="openLightbox('m3')">
-        <div class="mentor-shot"><img src="/IMAGES/mentor-03.jpg" alt="Wendy Akushika Dogbegah — mentor, The Data Diaries With Dee" loading="lazy"></div>
+        <div class="mentor-shot is-portrait"><img src="IMAGES/mentor-03.jpg" alt="Wendy Akushika Dogbegah — mentor, The Data Diaries With Dee" loading="lazy"></div>
         <div class="mentor-body">
           <div class="mentor-name">Wendy Akushika Dogbegah</div>
           <div class="mentor-role">President, Women in Synthetic Biology Africa</div>
@@ -3922,7 +3925,7 @@ summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</sp
         </div>
       </div>
       <div class="mentor-card" onclick="openLightbox('m4')">
-        <div class="mentor-shot"><img src="/IMAGES/mentor-04.jpg" alt="Sarah Ajekwe — mentor, The Data Diaries With Dee" loading="lazy"></div>
+        <div class="mentor-shot is-portrait"><img src="IMAGES/mentor-04.jpg" alt="Sarah Ajekwe — mentor, The Data Diaries With Dee" loading="lazy"></div>
         <div class="mentor-body">
           <div class="mentor-name">Sarah Ajekwe</div>
           <div class="mentor-role">Chief Marketing Officer, ShelHer · Tech MBA Candidate</div>
