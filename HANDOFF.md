@@ -1,7 +1,7 @@
 # Project Handoff (`HANDOFF.md`)
 
 ## Standing Workflow Rule
-- **Always commit and push after every task.** Every completed task must be committed with a descriptive message and pushed to `origin main` so the repository and Vercel deployment stay in sync.
+- **Always commit, pull, push to GitHub, and deploy to Vercel after every task.** After verifying changes, stage only your modified files, commit with a clear message, run `git pull --rebase --autostash origin main`, push to `origin main`, and confirm the live Vercel deployment at https://datadiarieswithdee.vercel.app.
 
 ## Repository & Deployment
 - **Live Website (Vercel):** https://datadiarieswithdee.vercel.app

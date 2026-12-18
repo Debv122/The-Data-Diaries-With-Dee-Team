@@ -1,9 +1,13 @@
 # Project Guidelines (`AGENTS.md`)
 
 ## Git & Deployment Workflow (Mandatory)
-- **Always commit and push after every task.** Once edits are verified, stage only the files you changed, create a clear commit message, and push to `origin main` (`https://github.com/sumailasherif/datadiarieswithdee`).
-- Do not leave completed work uncommitted or unpushed at the end of a task.
-- Before staging, check `git status` and avoid accidentally staging unrelated local changes if another session is working in parallel.
+- **Always commit, pull, push to GitHub, and deploy to Vercel after every task.**
+  1. Check `git status` and stage only the files you changed (avoid staging unrelated local changes if another session is working in parallel).
+  2. Commit with a clear, descriptive message.
+  3. Pull latest changes cleanly (`git pull --rebase --autostash origin main`).
+  4. Push to GitHub (`git push origin main` on `https://github.com/sumailasherif/datadiarieswithdee`).
+  5. Confirm the Vercel deployment is triggered/live on https://datadiarieswithdee.vercel.app (or trigger/redeploy via Vercel if auto-deploy did not run).
+- Do not leave completed work uncommitted, unpulled, unpushed, or undeployed at the end of a task.
 
 ## Project & Deployment Info
 - **Live Vercel URL:** https://datadiarieswithdee.vercel.app
